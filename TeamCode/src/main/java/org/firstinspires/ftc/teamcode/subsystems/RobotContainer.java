@@ -31,6 +31,7 @@ import org.firstinspires.ftc.teamcode.subsystems.shooter.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.camera.CameraSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.CRServoWheelIO;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainSubsystem.DriveMode;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainConstants;
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeIO;
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeSubsystem;
@@ -106,9 +107,36 @@ public class RobotContainer{
         //turret = new TurretSubsystem(hmap, telemetry, shooterParametersCalculator);
 
         voltageCompensator = new VoltageCompensator(hmap);
+    }
 
-        this.robotMode = robotMode;
-        this.telemetry = telemetry;
+    public void initializeOnlyDrivetrain(HardwareMap hmap)
+    {
+        drivetrain = new DrivetrainSubsystem(getDrivetrainIO(hmap), getLocalizer(hmap), new Pose2d(),logger ,telemetry);
+
+        drivetrain.configureManualSuppliers(
+            () -> -AlexisGamepad.getLeftY(),
+            () -> -AlexisGamepad.getLeftX(),
+            () -> -AlexisGamepad.getRightX() + AlexisGamepad.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) - AlexisGamepad.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER));
+
+                Button PI2_CCW = new GamepadButton(AlexisGamepad,Constants.PI2_CCW_BUTTON)
+                .whenPressed(new ChangeHeadingTargetCmd(drivetrain, Math.PI/2.0, true));
+
+        Button PI2_CW = new GamepadButton(AlexisGamepad,Constants.PI2_CW_BUTTON)
+                .whenPressed(new ChangeHeadingTargetCmd(drivetrain, -Math.PI/2.0, true));
+
+        Button PI = new GamepadButton(AlexisGamepad,Constants.PI_BUTTON)
+                .whenPressed(new ChangeHeadingTargetCmd(drivetrain, Math.PI, true));
+
+        Button ZERO_HEADING = new GamepadButton(AlexisGamepad,Constants.ZERO_HEADING_BUTTON)
+                .whenPressed(new ChangeHeadingTargetCmd(drivetrain, 0.0, false));
+
+        Button RIGHT_DASH = new GamepadButton(AlexisGamepad, Constants.RIGHT_DASH_BUTTON)
+                .whenPressed(new OverrideDrivetrainInputsCmd(drivetrain,0.0,-1.0,0.0)
+                .interruptOn(()->(AlexisGamepad.wasJustPressed(Constants.LEFT_DASH_BUTTON) || !AlexisGamepad.getButton(Constants.RIGHT_DASH_BUTTON))));
+
+        Button LEFT_DASH = new GamepadButton(AlexisGamepad, Constants.LEFT_DASH_BUTTON)
+                .whenPressed(new OverrideDrivetrainInputsCmd(drivetrain,0.0,1.0,0.0)
+                .interruptOn(()->(AlexisGamepad.wasJustPressed(Constants.RIGHT_DASH_BUTTON) || !AlexisGamepad.getButton(Constants.LEFT_DASH_BUTTON))));
     }
 
     // --- Command Based Structure ---
@@ -227,6 +255,12 @@ public class RobotContainer{
     //public static TurretSubsystem turret;
     public static VoltageCompensator voltageCompensator;
     public static CameraSubsystem camera;
+
+    // --- Subsystems states changers ---
+    public void setDriveMode(DriveMode DriveMode)
+    {
+        drivetrain.setWantedMode(DriveMode);
+    }
 
     // --- IO getters ---
     private DriveIO getDrivetrainIO(HardwareMap hmap)
