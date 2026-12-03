@@ -24,7 +24,7 @@ import org.firstinspires.ftc.LyonLib.drive.MecanumDriveIO;
 
 import org.firstinspires.ftc.teamcode.commands.ChangeHeadingTargetCmd;
 import org.firstinspires.ftc.teamcode.commands.OverrideDrivetrainInputsCmd;
-import org.firstinspires.ftc.teamcode.subsystems.ShooterParametersCalculator.ShooterParametersCalculator;
+import org.firstinspires.ftc.teamcode.subsystems.shooterParametersCalculator.ShooterParametersCalculator;
 import org.firstinspires.ftc.teamcode.subsystems.shooter.Flywheel.FlywheelIO;
 import org.firstinspires.ftc.teamcode.subsystems.shooter.Hood.HoodIO;
 import org.firstinspires.ftc.teamcode.subsystems.shooter.ShooterSubsystem;
