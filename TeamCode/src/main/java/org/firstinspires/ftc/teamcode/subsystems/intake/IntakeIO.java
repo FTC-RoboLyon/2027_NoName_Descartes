@@ -1,28 +1,21 @@
 package org.firstinspires.ftc.teamcode.subsystems.intake;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.CRServo;
 
 import org.firstinspires.ftc.LyonLib.utils.VoltageCompensator;
 
 public class IntakeIO {
-    private DcMotor frontIntakeMotor;
-    private DcMotor backIntakeMotor;
+    private CRServo frontIntakeMotor;
+    private CRServo backIntakeMotor;
 
     public IntakeIO(HardwareMap hmap)
     {
-        frontIntakeMotor = hmap.get(DcMotor.class, IntakeConstants.FRONT_MOTOR_NAME);
-        backIntakeMotor = hmap.get(DcMotor.class, IntakeConstants.BACK_MOTOR_NAME);
+        frontIntakeMotor = hmap.get(CRServo.class, IntakeConstants.FRONT_MOTOR_NAME);
+        backIntakeMotor = hmap.get(CRServo.class, IntakeConstants.BACK_MOTOR_NAME);
 
-        frontIntakeMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        frontIntakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        frontIntakeMotor.setDirection(IntakeConstants.FRONT_MOTOR_REVERSED? DcMotor.Direction.REVERSE : DcMotor.Direction.FORWARD);
-        frontIntakeMotor.setZeroPowerBehavior(IntakeConstants.INTAKE_ZERO_POWER_BEHAVIOR);
-
-        backIntakeMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        backIntakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        backIntakeMotor.setDirection(IntakeConstants.BACK_MOTOR_REVERSED? DcMotor.Direction.REVERSE : DcMotor.Direction.FORWARD);
-        backIntakeMotor.setZeroPowerBehavior(IntakeConstants.INTAKE_ZERO_POWER_BEHAVIOR);
+        frontIntakeMotor.setDirection(IntakeConstants.FRONT_MOTOR_REVERSED? CRServo.Direction.REVERSE : CRServo.Direction.FORWARD);
+        backIntakeMotor.setDirection(IntakeConstants.BACK_MOTOR_REVERSED? CRServo.Direction.REVERSE : CRServo.Direction.FORWARD);
     }
     public void SetPower(double frontIntakePower, double backIntakePower)
     {

@@ -4,7 +4,7 @@ import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import com.qualcomm.robotcore.hardware.CRServoImpl;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -19,20 +19,20 @@ public class TestTeleopV2 extends OpMode{
     RobotContainer robotContainer;
 
     // --- Intake ---
-    private DcMotorEx frontIntakeMotor, backIntakeMotor;
+    private CRServo frontIntakeMotor, backIntakeMotor;
     private double frontIntakePower;
     private double backIntakePower;
 
     // --- Turret ---
-    private CRServoImpl turretServo;
+    private CRServo turretServo;
     private double servoPower;
 
     // --- Feeder ---
-    private DcMotorEx feederMotor;
+    private CRServo feederMotor;
     private double feederPower;
 
     // --- Shooter ---
-    private DcMotorEx shooterMotor;
+    private CRServo shooterMotor;
     private double shooterPower;
     private Servo jspCommentTappeler;
     public static double minHoodPos = 0.7, maxHoodPos = 0.8; //TODO
@@ -65,9 +65,6 @@ public class TestTeleopV2 extends OpMode{
         shooter();
         intake();
         feeder();
-
-        telemetry.addData("ShooterMotorRPMFront", shooterMotor.getVelocity());
-        telemetry.update();
     }
 
     @Override
@@ -78,37 +75,29 @@ public class TestTeleopV2 extends OpMode{
 
     private void initIntakes()
     {
-        frontIntakeMotor = hardwareMap.get(DcMotorEx.class,"frontIntakeMotor");
-        frontIntakeMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        frontIntakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        frontIntakeMotor.setDirection(DcMotor.Direction.FORWARD);        
+        frontIntakeMotor = hardwareMap.get(CRServo.class,"frontIntakeMotor");
+        frontIntakeMotor.setDirection(CRServo.Direction.FORWARD);        
         
-        backIntakeMotor = hardwareMap.get(DcMotorEx.class,"backIntakeMotor");
-        backIntakeMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        backIntakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        backIntakeMotor.setDirection(DcMotor.Direction.FORWARD);
+        backIntakeMotor = hardwareMap.get(CRServo.class,"backIntakeMotor");
+        backIntakeMotor.setDirection(CRServo.Direction.FORWARD);
     }
 
     private void initFeeder()
     {
-        feederMotor = hardwareMap.get(DcMotorEx.class,"feederMotor");
-        feederMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        feederMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        feederMotor.setDirection(DcMotor.Direction.FORWARD);
+        feederMotor = hardwareMap.get(CRServo.class,"feederMotor");
+        feederMotor.setDirection(CRServo.Direction.FORWARD);
     }
 
     private void initTurret()
     {
-        turretServo = hardwareMap.get(CRServoImpl.class,"turretServo");
-        turretServo.setDirection(CRServoImpl.Direction.FORWARD);
+        turretServo = hardwareMap.get(CRServo.class,"turretServo");
+        turretServo.setDirection(CRServo.Direction.FORWARD);
     }
 
     private void initShooter()
     {
-        shooterMotor = hardwareMap.get(DcMotorEx.class,"shooterMotor");
-        shooterMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        shooterMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        shooterMotor.setDirection(DcMotor.Direction.FORWARD);
+        shooterMotor = hardwareMap.get(CRServo.class,"shooterMotor");
+        shooterMotor.setDirection(CRServo.Direction.FORWARD);
 
         jspCommentTappeler = hardwareMap.get(Servo.class, "hoodServo");
     }

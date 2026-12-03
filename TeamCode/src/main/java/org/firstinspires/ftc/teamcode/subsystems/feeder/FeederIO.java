@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems.feeder;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.LyonLib.utils.VoltageCompensator;
@@ -8,18 +8,13 @@ import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederConstants;
 
 
 public class FeederIO {
-    private DcMotor feederMotor;
-
-    
+    private CRServo feederMotor;
 
     public FeederIO(HardwareMap hmap)
     {
-        feederMotor = hmap.get(DcMotor.class, FeederConstants.MOTOR_NAME);
+        feederMotor = hmap.get(CRServo.class, FeederConstants.MOTOR_NAME);
 
-        feederMotor.setDirection(FeederConstants.MOTOR_REVERSED ? DcMotor.Direction.FORWARD : DcMotor.Direction.REVERSE);
-        feederMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        feederMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        feederMotor.setZeroPowerBehavior(FeederConstants.MOTOR_ZERO_POWER_BEHAVIOR);
+        feederMotor.setDirection(FeederConstants.MOTOR_REVERSED ? CRServo.Direction.FORWARD : CRServo.Direction.REVERSE);
     }
 
     public void setMotorPower(double power)
