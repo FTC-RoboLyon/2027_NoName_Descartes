@@ -61,6 +61,17 @@ public class TurretSubsystem extends SubsystemBase {
     public void setWantedState(WantedState state){wantedState = state;}
     public SystemState getSystemState(){return systemState;}
 
+    public void ToggleControlMode()
+    {
+        if(controlMode == TurretConstants.EmergencyConntrolMode)
+        {
+            controlMode = TurretConstants.MainConntrolMode;
+        }
+        else
+        {
+            controlMode = TurretConstants.EmergencyConntrolMode;
+        }
+    }
 
     public TurretSubsystem(HardwareMap hmap, Telemetry telemetry,TurretIO turretIO,
                            ShooterParametersCalculator parametersCalculator){
@@ -73,8 +84,8 @@ public class TurretSubsystem extends SubsystemBase {
         pidTurret = new PidRBL(TurretConstants.TURRET_KP, TurretConstants.TURRET_KI , TurretConstants.TURRET_KD);
         pidTurret.reset(turretIO.getHeadingTicks());
         pidTurret.setOutputLimits(-1, 1);
-        pidTurret.setInputLimits(-Math.PI, Math.PI);
-        pidTurret.setContinuous(true);
+        pidTurret.setInputLimits(-Math.PI * 2, Math.PI * 2);
+        pidTurret.setContinuous(false);
 
         systemState = SystemState.IDLE;
         wantedState = WantedState.STAND_BY;
@@ -102,59 +113,42 @@ public class TurretSubsystem extends SubsystemBase {
         if (controlMode.allowsStateMachine())
             RunStateMachine();
 
-        if (turretIO.isOutOfRange())
+        switch (controlMode)
         {
-            isReseting = true;
-            pidTurret.setContinuous(false);
+            case DISABLED:
+                turretIO.applyPower(0.0);
+
+            case MANUAL_DUTY_CYCLE:
+
+                turretIO.applyPower(turretManualVoltageSupplier.getAsDouble());
+                break;
+
+            case MANUAL_POSITION:
+                  break;    
+
+             case POSITION_DUTYCYCLE_PID :
+                
+                switch (systemState)
+               {
+                    case IDLE:
+                    case STOPPED:
+                        turretIO.applyPower(0.0);    
+                        break;
+
+                    case SEARCHING_TARGET_POS:
+                    case LOOKING_AT_TARGET:
+
+                        pidTurret.setSetpoint(parametersCalculator.getShootParam().targetTurretAngle);
+
+                        turretIO.applyPower(pidTurret.calculateWithRealTime(turretIO.getHeadingTicks(), actualTime));
+                        break;
+                    default:
+                         throw new IllegalStateException("turret system state isn't valid");
+                }
+                    
+                break;
         }
-
-        if (!isReseting)
-        {
-            switch (controlMode)
-            {
-                case MANUAL_DUTY_CYCLE:
-    
-                    turretIO.applyPower(turretManualVoltageSupplier.getAsDouble());
-                    break;
-
-                case MANUAL_POSITION:
-                    break;    
-
-                case POSITION_DUTYCYCLE_PID :
-                    
-                    switch (systemState)
-                    {
-                        case IDLE:
-                        case STOPPED:
-                            turretIO.applyPower(0.0);    
-                            break;
-
-                        case SEARCHING_TARGET_POS:
-                        case LOOKING_AT_TARGET:
-
-                            pidTurret.setSetpoint(parametersCalculator.getShootParam().targetTurretAngle);
-
-                            turretIO.applyPower(pidTurret.calculateWithRealTime(turretIO.getHeadingTicks(), actualTime));
-                            break;
-                        default:
-                            throw new IllegalStateException("turret system state isn't valid");
-                    }
-                    
-                    break;
-            }
-        } 
-        else
-        {
-            pidTurret.setSetpoint(0.0);
-            turretIO.applyPower(pidTurret.calculateWithRealTime(turretIO.getHeadingTicks(), actualTime));
-            if (UtilsRBL.isInRange(turretIO.getHeadingTicks(), pidTurret.getSetpoint(), TurretConstants.TURRET_TOLERANCE))
-            {
-                isReseting = false;
-                pidTurret.setContinuous(true);
-                pidTurret.reset(turretIO.getHeadingRadiant());
-            }
-        } 
-
+        
         
 
         telemetry.addData("TargetPosRadiant", pidTurret.getSetpoint() / TurretConstants.TICKS_PER_RADAIANT);
@@ -168,12 +162,6 @@ public class TurretSubsystem extends SubsystemBase {
         telemetry.addData("Turret wanted state", wantedState);
         telemetry.addData("Turret system state", systemState);
     }
-
-    //public void resetTurret()
-    //{
-    //    turretIO.resetMotor();
-   //     pidTurret.reset(turretIO.getHeadingTicks());
-   // }
 
     private void RunStateMachine(){
         switch (wantedState){
@@ -224,6 +212,27 @@ public class TurretSubsystem extends SubsystemBase {
         }
     }
 
+
+
+    private double calculateBestTarget(double target)
+    {
+        double distance = target - turretIO.getHeadingRadiant();
+        if (Math.abs(distance) > Math.PI)
+        {
+            double wrappedTurrePos = turretIO.getHeadingRadiant() % 2*Math.PI;
+            target = target < wrappedTurrePos? target - 2*Math.PI : target + 2*Math.PI;
+        }
+        if (target > TurretConstants.TURRET_MAX_ANGLE)
+        {
+            target -= 2*Math.PI;
+        }
+        if (target < TurretConstants.TURRET_MIN_ANGLE)
+        {
+            target += 2*Math.PI;
+        }
+
+        return UtilsRBL.clamp(TurretConstants.TURRET_MIN_ANGLE, target ,TurretConstants.TURRET_MIN_ANGLE);  //just a security for the robot's neck
+    }
     //public void init(){
     //    if (!turretIO.isHallSensorTrigered()){
     //        turretIO.applyPower(0.5);

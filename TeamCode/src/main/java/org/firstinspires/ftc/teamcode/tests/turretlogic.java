@@ -6,6 +6,7 @@ import org.firstinspires.ftc.teamcode.subsystems.turret.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.shooterParametersCalculator.ShooterParametersCalculator;
 import org.firstinspires.ftc.LyonLib.control.ControlMode;
 import org.firstinspires.ftc.LyonLib.kinematics.Pose2d;
+import org.firstinspires.ftc.LyonLib.utils.VoltageCompensator;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
@@ -25,6 +26,7 @@ public class turretlogic extends OpMode{
 
     MultipleTelemetry telem;
     public static Pose2d posStart;
+    VoltageCompensator voltageCompensator;
 
     @Override 
     public void init()
@@ -38,12 +40,16 @@ public class turretlogic extends OpMode{
         turret.setTurretSuppliers( ()-> gamepad1.aWasPressed(), ()-> gamepad1.bWasPressed(), ()-> gamepad1.yWasPressed(), ()-> gamepad1.xWasPressed());
         turret.setControlMode(ControlMode.MANUAL_DUTY_CYCLE);
 
+        voltageCompensator = new VoltageCompensator(hardwareMap);
+
+
     }
 
 
     @Override 
     public void loop()
     {
+        turret.periodic();
         if (gamepad1.leftBumperWasPressed()) 
         {
             turret.setControlMode(ControlMode.MANUAL_DUTY_CYCLE);

@@ -71,6 +71,29 @@ public class ShooterSubsystem extends SubsystemBase {
     public ControlMode getHoodControlMode() {return hoodControlMode;}
     public void setHoodControlMode(ControlMode hoodControlMode) {this.hoodControlMode = hoodControlMode;}
 
+    public void ToggleHoodControlMode()
+    {
+        if(hoodControlMode == HoodConstants.EmergencyConntrolMode)
+        {
+            hoodControlMode = HoodConstants.MainConntrolMode;
+        }
+        else
+        {
+            hoodControlMode = HoodConstants.EmergencyConntrolMode;
+        }
+    }
+
+    public void ToggleFlywheelControlMode()
+    {
+        if(flywheelControlMode == FlywheelConstants.EmergencyConntrolMode)
+        {
+            flywheelControlMode = FlywheelConstants.MainConntrolMode;
+        }
+        else
+        {
+            flywheelControlMode = FlywheelConstants.EmergencyConntrolMode;
+        }
+    }
 
     public ShooterSubsystem(HoodIO hoodIO, FlywheelIO flywheelIO, ShooterParametersCalculator shooterParametersCalculator)
     {

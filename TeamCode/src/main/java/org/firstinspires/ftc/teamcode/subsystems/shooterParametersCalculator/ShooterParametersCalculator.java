@@ -21,6 +21,14 @@ public class ShooterParametersCalculator {
     private Supplier<Pose2d> getRobotPos;
     //private Pose2d RobotSpeed;
 
+    private double lastRobotX = 0.0;
+    private double lastRobotY = 0.0;
+    private double lastRobotHeading = 0.0;
+    private double lastTime = 0.0;
+
+    private Pose2d robotSpeed = new Pose2d();
+    public Pose2d getRobotSpeed(){return robotSpeed;}
+
 
     public void setTargetPos(Pose3d pos){shootParam.targetPosField = pos;}
     public Pose3d getTargetPos(){return shootParam.targetPosField;}
@@ -125,11 +133,29 @@ public class ShooterParametersCalculator {
                 + Math.cos(headingRobot - TurretConstants.OFFSET_HEADING) * (shootParam.targetPosField.yMeters - yRobot);
 
         shootParam.targetTurretAngle = Math.atan2(shootParam.targetPosRobot.yMeters, shootParam.targetPosRobot.xMeters);
+        if (shootParam.targetTurretAngle<0.0)
+        {
+            shootParam.targetTurretAngle += 2* Math.PI;
+        }
+
+        telemetry.addData("distance to target", distanceToTarget);
+
     }
 
     private void calculateRobotspeed()
     {
-        //for future
+        double deltaRobotX = xRobot - lastRobotX;
+        double deltaRobotY = yRobot - lastRobotY;
+        double deltaRobotHeading = headingRobot - lastRobotHeading;
+
+        double actualTime = System.nanoTime()/10e9;
+        double deltaTime = actualTime - lastTime;
+
+        robotSpeed = new Pose2d(deltaRobotX/deltaTime, deltaRobotY/deltaTime, deltaRobotHeading/deltaTime);
+
+        lastRobotX = xRobot;
+        lastRobotY = yRobot;
+        lastRobotHeading = headingRobot;
     }
 
 

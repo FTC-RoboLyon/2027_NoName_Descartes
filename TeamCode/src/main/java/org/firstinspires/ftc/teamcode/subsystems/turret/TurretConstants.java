@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subsystems.turret;
 
 import com.acmerobotics.dashboard.config.Config;
 
+import org.firstinspires.ftc.LyonLib.control.ControlMode;
 import org.firstinspires.ftc.LyonLib.kinematics.Pose2d;
 import org.firstinspires.ftc.LyonLib.control.ControlMode;
 import org.firstinspires.ftc.teamcode.subsystems.localization.localizationConstants;
@@ -9,8 +10,8 @@ import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederConstants;
 @Config
 public class TurretConstants {
     
-    public static final ControlMode MainControlMode = ControlMode.POSITION_DUTYCYCLE_PID;
-    public static final ControlMode EmergencyControlMode = ControlMode.DISABLED; //TODO : change to a real one
+    public static final ControlMode MainConntrolMode = ControlMode.POSITION_DUTYCYCLE_PID;
+    public static final ControlMode EmergencyConntrolMode = ControlMode.MANUAL_POSITION;
 
     public static final String TURRET_NAME = "turret";
     public static final String TURRET_ENCODEUR_NAME = FeederConstants.MOTOR_NAME;

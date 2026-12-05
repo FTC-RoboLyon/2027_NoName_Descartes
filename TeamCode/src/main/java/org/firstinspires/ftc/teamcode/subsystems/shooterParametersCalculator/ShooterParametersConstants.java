@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.subsystems.shooterParametersCalculator;
 
+import com.acmerobotics.dashboard.config.Config;
+
+@Config 
 public class ShooterParametersConstants {
 
     public static double input1 = 0.0, flywheelSpeed1 = 0.0, hoodAngle1 = 0.0; //TUNEME

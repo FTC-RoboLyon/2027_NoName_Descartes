@@ -25,6 +25,8 @@ import org.firstinspires.ftc.LyonLib.drive.MecanumDriveIO;
 import org.firstinspires.ftc.teamcode.commands.ChangeHeadingTargetCmd;
 import org.firstinspires.ftc.teamcode.commands.OverrideDrivetrainInputsCmd;
 import org.firstinspires.ftc.teamcode.subsystems.shooterParametersCalculator.ShooterParametersCalculator;
+import org.firstinspires.ftc.teamcode.subsystems.turret.TurretIO;
+import org.firstinspires.ftc.teamcode.subsystems.turret.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.shooter.Flywheel.FlywheelIO;
 import org.firstinspires.ftc.teamcode.subsystems.shooter.Hood.HoodIO;
 import org.firstinspires.ftc.teamcode.subsystems.shooter.ShooterSubsystem;
@@ -97,14 +99,17 @@ public class RobotContainer{
 
     public void initializeSubsystems(HardwareMap hmap)
     {
+        shooterSubsystem = new ShooterSubsystem(new HoodIO(hmap), new FlywheelIO(hmap), shooterParametersCalculator);
+        turret = new TurretSubsystem(hmap, telemetry, new TurretIO(hmap),shooterParametersCalculator);
+
+
         drivetrain = new DrivetrainSubsystem(getDrivetrainIO(hmap), getLocalizer(hmap), new Pose2d(),logger ,telemetry);
         intake = new IntakeSubsystem(new IntakeIO(hmap));
         camera = new CameraSubsystem(hmap.get(Limelight3A.class, "cam_ille"), this, logger, shooterParametersCalculator.getShootParam());
 
         shooterParametersCalculator = new ShooterParametersCalculator( ()-> drivetrain.getCurrentPose(), telemetry);
-        shooterSubsystem = new ShooterSubsystem(new HoodIO(hmap), new FlywheelIO(hmap), shooterParametersCalculator);
+        
 
-        //turret = new TurretSubsystem(hmap, telemetry, shooterParametersCalculator);
 
         voltageCompensator = new VoltageCompensator(hmap);
     }
@@ -252,7 +257,7 @@ public class RobotContainer{
     public static ShooterParametersCalculator shooterParametersCalculator;
     public static ShooterSubsystem shooterSubsystem;
 
-    //public static TurretSubsystem turret;
+    public static TurretSubsystem turret;
     public static VoltageCompensator voltageCompensator;
     public static CameraSubsystem camera;
 

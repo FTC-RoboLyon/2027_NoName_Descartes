@@ -41,7 +41,7 @@ public class ShooterCompressionTest extends OpMode {
         parametersCalculator = new ShooterParametersCalculator(()-> new Pose2d(0.0,0.0,0.0), Telemetry);
         shooterSubsystem = new ShooterSubsystem(new HoodIO(hardwareMap), new FlywheelIO(hardwareMap, Telemetry), parametersCalculator, Telemetry);
 
-        shooterSubsystem.setSuppliersManualSpeedSuppliers(()-> gamepad1.a, 
+        shooterSubsystem.setSuppliersManualSpeed(()-> gamepad1.a, 
                                                             ()-> gamepad1.b, 
                                                             ()-> gamepad1.x,
                                                             ()-> gamepad1.y);
