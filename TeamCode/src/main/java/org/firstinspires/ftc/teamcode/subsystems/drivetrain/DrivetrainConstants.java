@@ -40,10 +40,10 @@ public final class DrivetrainConstants
     public static double MANUAL_SETPOINT = 0.12;
 
     // ---- Device names (must match the Control Hub Robot Configuration) ----
-    public static final String FRONT_LEFT_NAME = "frontLeft";
-    public static final String FRONT_RIGHT_NAME = "frontRight";
-    public static final String REAR_LEFT_NAME = "backLeft";
-    public static final String REAR_RIGHT_NAME = "backRight";
+    public static final String FRONT_LEFT_NAME = "FrontLeftMotorAndShooterEncoder";
+    public static final String FRONT_RIGHT_NAME = "FrontRightMotorAndTurretEncoder";
+    public static final String REAR_LEFT_NAME = "BackLeftMotor";
+    public static final String REAR_RIGHT_NAME = "BackRightMotor";
 
     // ---- Teleop feel ----
     public static final double JOYSTICK_DEADBAND = 0.1;
@@ -83,21 +83,21 @@ public final class DrivetrainConstants
     public static final double PINPOINT_YAW_SCALAR = 0.9997;
 
     //1st pod
-    public static final Pose2d POD1_OFFSETS = new Pose2d(-192.6085e-3, 4.0e-3, Math.toRadians(0.0));
+    public static final Pose2d POD1_OFFSETS = new Pose2d(32.6e-3, 0.0, Math.toRadians(0.0));
     public static final double POD1_WHEEL_RADIUS = 16e-3; //in m
     public static final double POD1_ENCODER_RESOLUTION = 2000; //in CPR
     public static final boolean POD1_ENCODER_REVERSED = true;
 
     //2nd pod
-    public static final Pose2d POD2_OFFSETS = new Pose2d(0.591430e-3, -189.2e-3, Math.toRadians(90.0));
+    public static final Pose2d POD2_OFFSETS = new Pose2d(1.2-3, 144.8e-3, Math.toRadians(90.0));
     public static final double POD2_WHEEL_RADIUS = 16e-3; //in m
     public static final double POD2_ENCODER_RESOLUTION = 2000; //in CPR
     public static final boolean POD2_ENCODER_REVERSED = false;
 
     // ---- OTOS ----
     public static final String OTOS_NAME = "otos";
-    public static final double OTOS_X_OFFSET = 43e-3; //in m
-    public static final double OTOS_Y_OFFSET = -6e-3; //in m
+    public static final double OTOS_X_OFFSET = -43e-3; //in m
+    public static final double OTOS_Y_OFFSET = 0.0; //in m
     public static final double OTOS_HEADING_OFFSET = -(Math.PI/2); //in rad
     public static final double OTOS_ANGULAR_SCALAR = 0.995;
 

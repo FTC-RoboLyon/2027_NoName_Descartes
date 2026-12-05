@@ -40,7 +40,7 @@ public class FlywheelIO {
         reset();
     }
 
-    public FlywheelIO (HardwareMap hmap, Telemetry telemetry)
+    public FlywheelIO(HardwareMap hmap, Telemetry telemetry)
     {
         this(hmap);
 

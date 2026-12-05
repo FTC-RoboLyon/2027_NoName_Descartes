@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.subsystems.intake;
 
-import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
 import org.firstinspires.ftc.LyonLib.control.ControlMode;
@@ -45,6 +44,18 @@ public class IntakeSubsystem extends SubsystemBase {
         this.controlMode = mode;
     }
 
+    public void ToggleControlMode()
+    {
+        if(controlMode == IntakeConstants.EmergencyControlMode)
+        {
+            controlMode = IntakeConstants.MainControlMode;
+        }
+        else
+        {
+            controlMode = IntakeConstants.EmergencyControlMode;
+        }
+    }
+
     public void SetWantedState(WantedState wantedState)
     {
         this.wantedState = wantedState;
@@ -75,7 +86,7 @@ public class IntakeSubsystem extends SubsystemBase {
                 backMotorPower = 0.0;
                 break;
 
-            case VOLTAGE:
+            case DUTY_CYCLE:
                 switch(systemState)
                 {
                     case IDLE:
@@ -103,7 +114,7 @@ public class IntakeSubsystem extends SubsystemBase {
                 }
                 break;
 
-            case MANUAL_VOLTAGE:
+            case MANUAL_DUTY_CYCLE:
                 if (powerSupplier != null)
                 {
                     frontMotorPower = powerSupplier.getAsDouble();

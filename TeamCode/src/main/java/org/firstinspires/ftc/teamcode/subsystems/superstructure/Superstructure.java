@@ -3,7 +3,8 @@ package org.firstinspires.ftc.teamcode.subsystems.superstructure;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
 import org.firstinspires.ftc.LyonLib.control.ControlMode;
-
+import org.firstinspires.ftc.LyonLib.kinematics.Pose3d;
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeConstants;
 
@@ -15,9 +16,10 @@ import org.firstinspires.ftc.teamcode.subsystems.turret.TurretConstants;
 
 import org.firstinspires.ftc.teamcode.subsystems.shooter.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.shooter.Hood.HoodConstants;
+import org.firstinspires.ftc.teamcode.subsystems.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.RobotContainer.RobotMode;
+import org.firstinspires.ftc.teamcode.subsystems.shooterParametersCalculator.ShooterParametersCalculator;
 import org.firstinspires.ftc.teamcode.subsystems.shooter.Flywheel.FlywheelConstants;
-
-
 public class Superstructure extends SubsystemBase{
     public enum WantedSuperState
     {
@@ -45,7 +47,7 @@ public class Superstructure extends SubsystemBase{
         PREPARE_SHOOT_DOUBLE_INTAKING,
         //Optional test TODO
         // POLINIZE_FLOWERS,
-        // SHOOT_WITH_INTAKE,
+        // PREPARE_FEED_WITH_INTAKE,
         // DEPOLINIZE_FLOWERS
     }
     
@@ -80,13 +82,24 @@ public class Superstructure extends SubsystemBase{
         PREPARING_FEED_WHILE_DOUBLE_INTAKING,
     }
 
+    public enum TargetSide
+    {
+        AUDIENCE_SIDE,
+        OPPOSITE_SIDE
+    }
+
     private WantedSuperState wantedSuperState = WantedSuperState.STAND_BY;
     private SystemSuperState systemSuperState = SystemSuperState.IDLE;
+    private TargetSide targetSide;
+    private RobotMode robotMode;
 
     private IntakeSubsystem intake;
     private FeederSubsystem feeder;
     private TurretSubsystem turret;
     private ShooterSubsystem shooter;
+    private ShooterParametersCalculator shootParamsCalculator;
+
+    private Telemetry telemetry;
 
     public void SetWantedSuperState(WantedSuperState wantedSuperState)
     {
@@ -94,9 +107,38 @@ public class Superstructure extends SubsystemBase{
         //TODO :Combined States
     }
 
+    public void SetTargetSide(TargetSide targetSide)
+    {
+        this.targetSide = targetSide;
+    }
+
     public SystemSuperState GetSystemSuperState()
     {
         return systemSuperState;
+    }
+
+    public WantedSuperState GetWantedSuperState()
+    {
+        return wantedSuperState;
+    }
+
+    public Superstructure(IntakeSubsystem intake,
+                          FeederSubsystem feeder,
+                          TurretSubsystem turret,
+                          ShooterSubsystem shooter,
+                          ShooterParametersCalculator shootParamsCalculator,
+                          TargetSide initTargetSide,
+                          RobotMode robotMode,
+                          Telemetry telemetry)
+    {
+        this.intake = intake;
+        this.feeder = feeder;
+        this.turret = turret;
+        this.shooter = shooter;
+        this.shootParamsCalculator = shootParamsCalculator;
+        this.targetSide = initTargetSide;
+        this.robotMode = robotMode;
+        this.telemetry = telemetry;
     }
 
     // --- Subsystems Control Mode ---
@@ -120,50 +162,185 @@ public class Superstructure extends SubsystemBase{
     }
 
     //TODO : Toggle Control Mode fucntions
+    public void ToggleIntakeControlMode()
+    {
+        intake.ToggleControlMode();
+    }
 
+    public void ToggleFeederControlMode()
+    {
+        feeder.ToggleControlMode();
+    }
+
+    public void ToggleShooterControlMode()
+    {
+        // shooter.ToggleControlMode();
+    }
+
+    public void ToggleTurretControlMode()
+    {
+        // turret.ToggleControlMode();
+    }
 
     @Override 
     public void periodic()
     {
         RunSuperStateMachine();
 
-        // switch(systemSuperState)
-        // {
-            // case IDLE:
-                // intake.SetWantedState(IntakeSubsystem.WantedState.STAND_BY);
-                // feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
-                // turret.SetWantedState(TurretSubsystem.WantedState.STAND_BY);
-                // shooter.SetWantedState(ShooterSubsystem.WantedState.STAND_BY);
-                // break;
-// 
-            // case FRONT_INTAKING:
-                // intake.SetWantedState(IntakeSubsystem.WantedState.FRONT_INTAKE);
-                // feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
-                // turret.SetWantedState(TurretSubsystem.WantedState.STAND_BY);
-                // shooter.SetWantedState(ShooterSubsystem.WantedState.STAND_BY);
-                // break;
-// 
-            // case BACK_INTAKING:
-                // intake.SetWantedState(IntakeSubsystem.WantedState.BACK_INTAKE);
-                // feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
-                // turret.SetWantedState(TurretSubsystem.WantedState.STAND_BY);
-                // shooter.SetWantedState(ShooterSubsystem.WantedState.STAND_BY);
-                // break;
-// 
-            // case DOUBLE_INTAKING:
-                // intake.SetWantedState(IntakeSubsystem.WantedState.DOUBLE_INTAKING);
-                // feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
-                // turret.SetWantedState(TurretSubsystem.WantedState.STAND_BY);
-                // shooter.SetWantedState(ShooterSubsystem.WantedState.STAND_BY);
-                // break;
-// 
-            // case SHOOTING:
-                // intake.SetWantedState(IntakeSubsystem.WantedState.STAND_BY);
-                // feeder.SetWantedState(FeederSubsystem.WantedState.FEED);
-                // turret.SetWantedState(TurretSubsystem.WantedState.TRACK_PUBLIC_CELL);
-                // shooter.SetWantedState(ShooterSubsystem.WantedState.SHOOT_PUBLIC_CELL);
-                // break;
-        // }
+        if(IsRobotGoingToShoot())
+        {
+            if(robotMode == RobotMode.AUTO_BLUE || robotMode == RobotMode.TELEOP_BLUE)
+            {
+                if(targetSide == TargetSide.AUDIENCE_SIDE)
+                {
+                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.BLUE_FRAME_CENTRE_POS.exp(0.0,-Math.cos(Math.toRadians(30.0)),0.0),
+                                                                                      Constants.FRAME_HEIGHT+Math.sin(Math.toRadians(30.0)*Constants.CELL_HEIGHT),0.0,0.0);
+                }
+                else
+                {
+                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.BLUE_FRAME_CENTRE_POS.exp(0.0,Math.cos(Math.toRadians(30.0)),0.0),
+                                                                                      Constants.FRAME_HEIGHT+Math.sin(Math.toRadians(30.0)*Constants.CELL_HEIGHT),0.0,0.0);
+                }
+            }
+            else
+            {
+                if(targetSide == TargetSide.AUDIENCE_SIDE)
+                {
+                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.RED_FRAME_CENTRE_POS.exp(0.0,-Math.cos(Math.toRadians(30.0)),0.0),
+                                                                                      Constants.FRAME_HEIGHT+Math.sin(Math.toRadians(30.0)*Constants.CELL_HEIGHT),0.0,0.0);
+                }
+                else
+                {
+                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.RED_FRAME_CENTRE_POS.exp(0.0,Math.cos(Math.toRadians(30.0)),0.0),
+                                                                                      Constants.FRAME_HEIGHT+Math.sin(Math.toRadians(30.0)*Constants.CELL_HEIGHT),0.0,0.0);
+                }
+            }
+        }
+        else if(IsRobotGoingToFeed())
+        {
+            if(robotMode == RobotMode.AUTO_BLUE || robotMode == RobotMode.TELEOP_BLUE)
+            {
+                if(targetSide == TargetSide.AUDIENCE_SIDE)
+                {
+                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.FIELD_LENGTH*0.75, Constants.FIELD_LENGTH/4.0, 
+                                                                                      0.0, 0.0, 0.0, 0.0);
+                }
+                else
+                {
+                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.FIELD_LENGTH*0.75, Constants.FIELD_LENGTH*0.75, 
+                                                                                      0.0, 0.0, 0.0, 0.0);
+                }
+            }
+            else
+            {
+                if(targetSide == TargetSide.AUDIENCE_SIDE)
+                {
+                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.FIELD_LENGTH*0.75, Constants.FIELD_LENGTH/4.0, 
+                                                                                      0.0, 0.0, 0.0, 0.0);
+                }
+                else
+                {
+                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.FIELD_LENGTH*0.75, Constants.FIELD_LENGTH*0.75, 
+                                                                                      0.0, 0.0, 0.0, 0.0);
+                }
+            }
+        }
+
+        switch(systemSuperState)
+        {
+            case IDLE:
+                intake.SetWantedState(IntakeSubsystem.WantedState.STAND_BY);
+                feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
+                turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
+                shooter.setWantedState(ShooterSubsystem.WantedState.STAND_BY);
+                break;
+
+            case FRONT_INTAKING:
+                intake.SetWantedState(IntakeSubsystem.WantedState.FRONT_INTAKE);
+                feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
+                turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
+                shooter.setWantedState(ShooterSubsystem.WantedState.STAND_BY);
+                break;
+
+            case BACK_INTAKING:
+                intake.SetWantedState(IntakeSubsystem.WantedState.BACK_INTAKE);
+                feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
+                turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
+                shooter.setWantedState(ShooterSubsystem.WantedState.STAND_BY);
+                break;
+
+            case DOUBLE_INTAKING:
+                intake.SetWantedState(IntakeSubsystem.WantedState.CRAZY_INTAKING);
+                feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
+                turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
+                shooter.setWantedState(ShooterSubsystem.WantedState.STAND_BY);
+                break;
+
+            case SHOOTING:
+            case FEEDING:
+                intake.SetWantedState(IntakeSubsystem.WantedState.STAND_BY);
+                feeder.SetWantedState(FeederSubsystem.WantedState.FEED);
+                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
+                break;
+
+            case SHOOTING_WHILE_BACK_INTAKING:
+            case FEEDING_WHILE_BACK_INTAKING:
+                intake.SetWantedState(IntakeSubsystem.WantedState.BACK_INTAKE);
+                feeder.SetWantedState(FeederSubsystem.WantedState.FEED);
+                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
+                break;
+
+            case SHOOTING_WHILE_FRONT_INTAKING:
+            case FEEDING_WHILE_FRONT_INTAKING:
+                intake.SetWantedState(IntakeSubsystem.WantedState.FRONT_INTAKE);
+                feeder.SetWantedState(FeederSubsystem.WantedState.FEED);
+                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
+                break;
+
+            case SHOOTING_WHILE_DOUBLE_INTAKING:
+            case FEEDING_WHILE_DOUBLE_INTAKING:
+                intake.SetWantedState(IntakeSubsystem.WantedState.CRAZY_INTAKING);
+                feeder.SetWantedState(FeederSubsystem.WantedState.FEED);
+                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
+                break;
+
+            case PREPARING_SHOOT:
+            case PREPARING_FEED:
+                intake.SetWantedState(IntakeSubsystem.WantedState.STAND_BY);
+                feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
+                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
+                break;
+
+            case PREPARING_SHOOT_WHILE_BACK_INTAKING:
+            case PREPARING_FEED_WHILE_BACK_INTAKING:
+                intake.SetWantedState(IntakeSubsystem.WantedState.BACK_INTAKE);
+                feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
+                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
+                break;
+
+            case PREPARING_SHOOT_WHILE_FRONT_INTAKING:
+            case PREPARING_FEED_WHILE_FRONT_INTAKING:
+                intake.SetWantedState(IntakeSubsystem.WantedState.FRONT_INTAKE);
+                feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
+                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
+                break;
+
+            case PREPARING_SHOOT_WHILE_DOUBLE_INTAKING:
+            case PREPARING_FEED_WHILE_DOUBLE_INTAKING:
+                intake.SetWantedState(IntakeSubsystem.WantedState.FRONT_INTAKE);
+                feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
+                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
+                break;
+        }
+        telemetry.addData("supesstate", wantedSuperState);
     }
 
 
@@ -285,8 +462,8 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_SHOOT:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_OPPOSITE_CELL //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.ALIGNED_WITH_OPPOSITE_CELL
+                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.SHOOT)
                     {
                         systemSuperState = SystemSuperState.SHOOTING;
@@ -294,8 +471,8 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_FEED: 
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_OPPOSITE_CELL //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.ALIGNED_WITH_OPPOSITE_CELL
+                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.FEED_ALLIANCE_ZONE)
                     {
                         systemSuperState = SystemSuperState.FEEDING;
@@ -303,8 +480,8 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_SHOOT_WHILE_FRONT_INTAKING:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_OPPOSITE_CELL //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.ALIGNED_WITH_OPPOSITE_CELL
+                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.SHOOT_FRONT_INTAKING)
                     {
                         systemSuperState = SystemSuperState.SHOOTING_WHILE_FRONT_INTAKING;
@@ -312,8 +489,8 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_SHOOT_WHILE_BACK_INTAKING:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_OPPOSITE_CELL //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.ALIGNED_WITH_OPPOSITE_CELL
+                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.SHOOT_BACK_INTAKING)
                     {
                         systemSuperState = SystemSuperState.SHOOTING_WHILE_BACK_INTAKING;
@@ -321,8 +498,8 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_SHOOT_WHILE_DOUBLE_INTAKING:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_OPPOSITE_CELL //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.ALIGNED_WITH_OPPOSITE_CELL
+                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.SHOOT_DOUBLE_INTAKING)
                     {
                         systemSuperState = SystemSuperState.SHOOTING_WHILE_DOUBLE_INTAKING;
@@ -330,8 +507,8 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_FEED_WHILE_FRONT_INTAKING:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_OPPOSITE_CELL //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.ALIGNED_WITH_OPPOSITE_CELL
+                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.FEED_FRONT_INTAKING)
                     {
                         systemSuperState = SystemSuperState.FEEDING_WHILE_FRONT_INTAKING;
@@ -339,8 +516,8 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_FEED_WHILE_BACK_INTAKING:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_OPPOSITE_CELL //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.ALIGNED_WITH_OPPOSITE_CELL
+                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.FEED_BACK_INTAKING)
                     {
                         systemSuperState = SystemSuperState.FEEDING_WHILE_BACK_INTAKING;
@@ -348,8 +525,8 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_FEED_WHILE_DOUBLE_INTAKING:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_OPPOSITE_CELL //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.ALIGNED_WITH_OPPOSITE_CELL
+                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.FEED_DOUBLE_INTAKING)
                     {
                         systemSuperState = SystemSuperState.FEEDING_WHILE_DOUBLE_INTAKING;
@@ -359,5 +536,29 @@ public class Superstructure extends SubsystemBase{
             default:
                 throw new IllegalStateException("Superstructure doesn't understand its own state");
         }
+    }
+
+    private boolean IsRobotGoingToShoot()
+    {
+        return systemSuperState == SystemSuperState.SHOOTING
+                || systemSuperState == SystemSuperState.PREPARING_SHOOT
+                || systemSuperState == SystemSuperState.SHOOTING_WHILE_BACK_INTAKING
+                || systemSuperState == SystemSuperState.SHOOTING_WHILE_FRONT_INTAKING
+                || systemSuperState == SystemSuperState.SHOOTING_WHILE_DOUBLE_INTAKING
+                || systemSuperState == SystemSuperState.PREPARING_SHOOT_WHILE_BACK_INTAKING
+                || systemSuperState == SystemSuperState.PREPARING_SHOOT_WHILE_FRONT_INTAKING
+                || systemSuperState == SystemSuperState.PREPARING_SHOOT_WHILE_DOUBLE_INTAKING;
+    }
+
+    private boolean IsRobotGoingToFeed()
+    {
+        return systemSuperState == SystemSuperState.FEEDING
+                || systemSuperState == SystemSuperState.PREPARING_FEED
+                || systemSuperState == SystemSuperState.FEEDING_WHILE_BACK_INTAKING
+                || systemSuperState == SystemSuperState.FEEDING_WHILE_FRONT_INTAKING
+                || systemSuperState == SystemSuperState.FEEDING_WHILE_DOUBLE_INTAKING
+                || systemSuperState == SystemSuperState.PREPARING_FEED_WHILE_BACK_INTAKING
+                || systemSuperState == SystemSuperState.PREPARING_FEED_WHILE_FRONT_INTAKING
+                || systemSuperState == SystemSuperState.PREPARING_FEED_WHILE_DOUBLE_INTAKING;
     }
 }

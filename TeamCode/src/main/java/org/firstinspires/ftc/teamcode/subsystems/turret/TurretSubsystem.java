@@ -73,7 +73,7 @@ public class TurretSubsystem extends SubsystemBase {
         }
     }
 
-    public TurretSubsystem(HardwareMap hmap, Telemetry telemetry,TurretIO turretIO,
+    public TurretSubsystem(TurretIO turretIO, Telemetry telemetry,
                            ShooterParametersCalculator parametersCalculator){
 
         this.parametersCalculator = parametersCalculator;

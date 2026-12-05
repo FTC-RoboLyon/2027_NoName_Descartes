@@ -7,9 +7,9 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.button.Button;
 import com.seattlesolvers.solverslib.command.button.GamepadButton;
+import com.seattlesolvers.solverslib.command.button.Trigger;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
-import org.firstinspires.ftc.LyonLib.control.ControlMode;
 import org.firstinspires.ftc.LyonLib.kinematics.Pose2d;
 import org.firstinspires.ftc.LyonLib.localization.MecanumLocalizer;
 import org.firstinspires.ftc.LyonLib.utils.VoltageCompensator;
@@ -22,23 +22,41 @@ import org.firstinspires.ftc.LyonLib.localization.RobotLocalizer;
 import org.firstinspires.ftc.LyonLib.logging.WpilogFileLogger;
 import org.firstinspires.ftc.LyonLib.drive.MecanumDriveIO;
 
-import org.firstinspires.ftc.teamcode.commands.ChangeHeadingTargetCmd;
-import org.firstinspires.ftc.teamcode.commands.OverrideDrivetrainInputsCmd;
+import org.firstinspires.ftc.teamcode.commands.drivetrain.ChangeHeadingTargetCmd;
+import org.firstinspires.ftc.teamcode.commands.drivetrain.OverrideDrivetrainInputsCmd;
+import org.firstinspires.ftc.teamcode.commands.superstructure.SetTargetSideCmd;
+import org.firstinspires.ftc.teamcode.commands.superstructure.SetWantedSuperStateCmd;
+import org.firstinspires.ftc.teamcode.commands.superstructure.StopSuperBackIntakeCmd;
+import org.firstinspires.ftc.teamcode.commands.superstructure.StopSuperFrontIntakeCmd;
+import org.firstinspires.ftc.teamcode.commands.superstructure.StopSuperShooterCmd;
 import org.firstinspires.ftc.teamcode.subsystems.shooterParametersCalculator.ShooterParametersCalculator;
 import org.firstinspires.ftc.teamcode.subsystems.turret.TurretIO;
 import org.firstinspires.ftc.teamcode.subsystems.turret.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.shooter.Flywheel.FlywheelIO;
 import org.firstinspires.ftc.teamcode.subsystems.shooter.Hood.HoodIO;
 import org.firstinspires.ftc.teamcode.subsystems.shooter.ShooterSubsystem;
+
 import org.firstinspires.ftc.teamcode.subsystems.camera.CameraSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.drivetrain.CRServoWheelIO;
+
+import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DcMotorWheelIO;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainSubsystem.DriveMode;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainConstants;
+
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeIO;
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeSubsystem;
+
 import org.firstinspires.ftc.teamcode.subsystems.localization.OTOS;
 import org.firstinspires.ftc.teamcode.subsystems.localization.OdometryWithPinpoint;
+
+import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederIO;
+import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederSubsystem;
+
+import org.firstinspires.ftc.teamcode.subsystems.turret.TurretIO;
+import org.firstinspires.ftc.teamcode.subsystems.turret.TurretSubsystem;
+
+import org.firstinspires.ftc.teamcode.subsystems.superstructure.Superstructure;
+import org.firstinspires.ftc.teamcode.subsystems.superstructure.Superstructure.TargetSide;
 
 
 public class RobotContainer{
@@ -99,23 +117,29 @@ public class RobotContainer{
 
     public void initializeSubsystems(HardwareMap hmap)
     {
-        shooterSubsystem = new ShooterSubsystem(new HoodIO(hmap), new FlywheelIO(hmap), shooterParametersCalculator);
-        turret = new TurretSubsystem(hmap, telemetry, new TurretIO(hmap),shooterParametersCalculator);
+        shooterParametersCalculator = new ShooterParametersCalculator( ()-> drivetrain.getCurrentPose(), telemetry);
 
+        shooter = new ShooterSubsystem(new HoodIO(hmap), new FlywheelIO(hmap, telemetry), shooterParametersCalculator);
+        turret = new TurretSubsystem(new TurretIO(hmap), telemetry, shooterParametersCalculator);
 
         drivetrain = new DrivetrainSubsystem(getDrivetrainIO(hmap), getLocalizer(hmap), new Pose2d(),logger ,telemetry);
+
         intake = new IntakeSubsystem(new IntakeIO(hmap));
-        camera = new CameraSubsystem(hmap.get(Limelight3A.class, "cam_ille"), this, logger, shooterParametersCalculator.getShootParam());
+        feeder = new FeederSubsystem(new FeederIO(hmap));
+        turret = new TurretSubsystem(new TurretIO(hmap), telemetry, shooterParametersCalculator);
+        shooter = new ShooterSubsystem(new HoodIO(hmap), new FlywheelIO(hmap, telemetry), shooterParametersCalculator, telemetry);
 
-        shooterParametersCalculator = new ShooterParametersCalculator( ()-> drivetrain.getCurrentPose(), telemetry);
-        
-
+        // camera = new CameraSubsystem(hmap.get(Limelight3A.class, "cam_ille"), this, logger, shooterParametersCalculator.getShootParam());
 
         voltageCompensator = new VoltageCompensator(hmap);
+        superstructure = new Superstructure(intake, feeder, turret, shooter, shooterParametersCalculator, TargetSide.OPPOSITE_SIDE, robotMode, telemetry);
+
     }
 
     public void initializeOnlyDrivetrain(HardwareMap hmap)
     {
+        voltageCompensator = new VoltageCompensator(hmap);
+
         drivetrain = new DrivetrainSubsystem(getDrivetrainIO(hmap), getLocalizer(hmap), new Pose2d(),logger ,telemetry);
 
         drivetrain.configureManualSuppliers(
@@ -123,7 +147,7 @@ public class RobotContainer{
             () -> -AlexisGamepad.getLeftX(),
             () -> -AlexisGamepad.getRightX() + AlexisGamepad.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) - AlexisGamepad.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER));
 
-                Button PI2_CCW = new GamepadButton(AlexisGamepad,Constants.PI2_CCW_BUTTON)
+        Button PI2_CCW = new GamepadButton(AlexisGamepad,Constants.PI2_CCW_BUTTON)
                 .whenPressed(new ChangeHeadingTargetCmd(drivetrain, Math.PI/2.0, true));
 
         Button PI2_CW = new GamepadButton(AlexisGamepad,Constants.PI2_CW_BUTTON)
@@ -149,28 +173,18 @@ public class RobotContainer{
     {
         if (robotMode == RobotMode.TELEOP_BLUE || robotMode == RobotMode.TELEOP_RED)
         {
-            drivetrain.setWantedMode(DrivetrainSubsystem.DriveMode.FRICTION_NEGLECTED);
-
-            intake.SetControlMode(ControlMode.MANUAL_VOLTAGE);
-
-            shooterSubsystem.setFlywheelControlMode(ControlMode.MANUAL_VELOCITY);
-            shooterSubsystem.setHoodControlMode(ControlMode.DISABLED);
-            shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.STAND_BY);
-            //turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
-
-
             BindCommands();
         }
         else
         {
-            //TODO : choose for auto;
+            //TODO
         }
     }
 
     public void start()
     {
         drivetrain.start();
-        //turret.resetTurret();
+        superstructure.EnableSubsystems();
     }
 
     public void periodic()
@@ -182,10 +196,8 @@ public class RobotContainer{
 
     public void end()
     {
-        //turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
-        intake.SetControlMode(ControlMode.DISABLED);
+        superstructure.DisableSubsystems();
         drivetrain.setWantedMode(DrivetrainSubsystem.DriveMode.DISABLE);
-
 
         resetCommands();
         logger.close();
@@ -194,6 +206,7 @@ public class RobotContainer{
     public void resetCommands()
     {
         CommandScheduler.getInstance().reset();
+        logger.close();
     }
 
     // --- Public Methods ---
@@ -205,21 +218,16 @@ public class RobotContainer{
     // --- Private methods ---
     private void BindCommands()
     {
-        //Gamepad 1
+            telemetry.addData("",VictorGamepad.getButton(GamepadKeys.Button.CROSS));
+            telemetry.update();
+        //--- Gamepad 1 ---
+        //Manual suppliers
         drivetrain.configureManualSuppliers(
                 () -> -AlexisGamepad.getLeftY(),
                 () -> -AlexisGamepad.getLeftX(),
                 () -> -AlexisGamepad.getRightX() + AlexisGamepad.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) - AlexisGamepad.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER));
 
-        intake.ConfigureManualSupplier(()-> VictorGamepad.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER));
-
-        shooterSubsystem.setFlywheelManualVoltageSupplier(() -> VictorGamepad.getLeftY());
-        shooterSubsystem.setSuppliersManualSpeed(
-                ()-> VictorGamepad.getButton(GamepadKeys.Button.CROSS),
-                ()-> VictorGamepad.getButton(GamepadKeys.Button.CIRCLE),
-                ()-> VictorGamepad.getButton(GamepadKeys.Button.TRIANGLE),
-                ()-> VictorGamepad.getButton(GamepadKeys.Button.SQUARE));
-
+        //Commands
         Button PI2_CCW = new GamepadButton(AlexisGamepad,Constants.PI2_CCW_BUTTON)
                 .whenPressed(new ChangeHeadingTargetCmd(drivetrain, Math.PI/2.0, true));
 
@@ -240,26 +248,69 @@ public class RobotContainer{
                 .whenPressed(new OverrideDrivetrainInputsCmd(drivetrain,0.0,1.0,0.0)
                 .interruptOn(()->(AlexisGamepad.wasJustPressed(Constants.RIGHT_DASH_BUTTON) || !AlexisGamepad.getButton(Constants.LEFT_DASH_BUTTON))));
 
-        //Button TRACK_RED_PUBLIC_CELL = new GamepadButton(VictorGamepad, Constants.TRACK_RED_PUBLIC_CELL)
-        //        .whenPressed(new ChangeTurretTarget(turret, TurretSubsystem.WantedState.TRACK_BLUE_PUBLIC_CELL));
-//
-        //Button TRACK_BLUE_OPPOSITE_CELL = new GamepadButton(VictorGamepad, Constants.TRACK_BLUE_OPPOSITE_CELL)
-        //        .whenPressed(new ChangeTurretTarget(turret, TurretSubsystem.WantedState.TRACK_BLUE_OPPOSITE_CELL));
-//
-        //Button STOP_TURRET = new GamepadButton(VictorGamepad, Constants.STOP_TURRET)
-        //        .whenPressed(new ChangeTurretTarget(turret, TurretSubsystem.WantedState.STAND_BY));
+        //--- Gamepad 2 ---
+        //Manual suppliers
+            intake.ConfigureManualSupplier(()-> VictorGamepad.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER));
+               
+            shooter.setFlywheelManualVoltageSupplier(() -> VictorGamepad.getLeftY());
+            shooter.setSuppliersManualSpeed(
+                     ()-> VictorGamepad.getButton(GamepadKeys.Button.CROSS),
+                     ()-> VictorGamepad.getButton(GamepadKeys.Button.CIRCLE),
+                     ()-> VictorGamepad.getButton(GamepadKeys.Button.TRIANGLE),
+                     ()-> VictorGamepad.getButton(GamepadKeys.Button.SQUARE));
+        
+        //Commands
+            Trigger BACK_INTAKE = new Trigger(()->VictorGamepad.getAxisAsButton(Constants.BACK_INTAKE_BUTTON))
+                                             .whenActive(new SetWantedSuperStateCmd(superstructure, Superstructure.WantedSuperState.BACK_INTAKE))
+                                             .whenInactive(new StopSuperBackIntakeCmd(superstructure));
+
+            Trigger FRONT_INTAKE = new Trigger(()->VictorGamepad.getAxisAsButton(Constants.FRONT_INTAKE_BUTTON))
+                                             .whenActive(new SetWantedSuperStateCmd(superstructure, Superstructure.WantedSuperState.FRONT_INTAKE))
+                                             .whenInactive(new StopSuperFrontIntakeCmd(superstructure));
+
+            Button FEED = new GamepadButton(VictorGamepad, Constants.FEED_BUTTON)
+                                .whenPressed(new SetWantedSuperStateCmd(superstructure, Superstructure.WantedSuperState.FEED_ALLIANCE_ZONE))
+                                .whenReleased(new StopSuperShooterCmd(superstructure));
+            Button SHOOT = new GamepadButton(VictorGamepad, Constants.SHOOT_BUTTON)
+                                .whenPressed(new SetWantedSuperStateCmd(superstructure, Superstructure.WantedSuperState.SHOOT))
+                                .whenReleased(new StopSuperShooterCmd(superstructure));
+            Button PREPARE_FEED = new GamepadButton(VictorGamepad, Constants.PREPARE_FEED_BUTTON)
+                                .whenPressed(new SetWantedSuperStateCmd(superstructure, Superstructure.WantedSuperState.PREPARE_FEED))
+                                .whenReleased(new StopSuperShooterCmd(superstructure));
+            Button PREPARE_SHOOT = new GamepadButton(VictorGamepad, Constants.PREPARE_SHOOT_BUTTON)
+                                .whenPressed(new SetWantedSuperStateCmd(superstructure, Superstructure.WantedSuperState.PREPARE_SHOOT))
+                                .whenReleased(new StopSuperShooterCmd(superstructure));
+
+            if(robotMode == RobotMode.TELEOP_BLUE)
+            {
+                Button LEFT_ZONE = new GamepadButton(VictorGamepad, Constants.LEFT_ZONE_BUTTON)
+                                .whenPressed(new SetTargetSideCmd(superstructure, Superstructure.TargetSide.AUDIENCE_SIDE));
+
+                Button RIGHT_ZONE = new GamepadButton(VictorGamepad, Constants.RIGHT_ZONE_BUTTON)
+                                .whenPressed(new SetTargetSideCmd(superstructure, Superstructure.TargetSide.OPPOSITE_SIDE));
+            }
+            else if(robotMode == RobotMode.TELEOP_BLUE)
+            {
+                Button LEFT_ZONE = new GamepadButton(VictorGamepad, Constants.LEFT_ZONE_BUTTON)
+                                .whenPressed(new SetTargetSideCmd(superstructure, Superstructure.TargetSide.OPPOSITE_SIDE));
+
+                Button RIGHT_ZONE = new GamepadButton(VictorGamepad, Constants.RIGHT_ZONE_BUTTON)
+                                .whenPressed(new SetTargetSideCmd(superstructure, Superstructure.TargetSide.AUDIENCE_SIDE));
+            }
     }
 
     // --- Subsystems ---
-
     public static DrivetrainSubsystem drivetrain;
-    public static IntakeSubsystem intake;
+    public static Superstructure superstructure;
     public static ShooterParametersCalculator shooterParametersCalculator;
-    public static ShooterSubsystem shooterSubsystem;
 
+    public static IntakeSubsystem intake;
+    public static FeederSubsystem feeder;
     public static TurretSubsystem turret;
+    public static ShooterSubsystem shooter;
+
     public static VoltageCompensator voltageCompensator;
-    public static CameraSubsystem camera;
+    // public static CameraSubsystem camera;
 
     // --- Subsystems states changers ---
     public void setDriveMode(DriveMode DriveMode)
@@ -274,10 +325,10 @@ public class RobotContainer{
                                                             DrivetrainConstants.WHEEL_BASE_METERS);
 
         return new MecanumDriveIO(
-                new CRServoWheelIO(hmap, DrivetrainConstants.FRONT_LEFT_NAME, DrivetrainConstants.FRONT_LEFT_REVERSED),
-                new CRServoWheelIO(hmap, DrivetrainConstants.FRONT_RIGHT_NAME, DrivetrainConstants.FRONT_RIGHT_REVERSED),
-                new CRServoWheelIO(hmap, DrivetrainConstants.REAR_LEFT_NAME, DrivetrainConstants.REAR_LEFT_REVERSED),
-                new CRServoWheelIO(hmap, DrivetrainConstants.REAR_RIGHT_NAME, DrivetrainConstants.REAR_RIGHT_REVERSED),
+                new DcMotorWheelIO(hmap, DrivetrainConstants.FRONT_LEFT_NAME, DrivetrainConstants.FRONT_LEFT_REVERSED),
+                new DcMotorWheelIO(hmap, DrivetrainConstants.FRONT_RIGHT_NAME, DrivetrainConstants.FRONT_RIGHT_REVERSED),
+                new DcMotorWheelIO(hmap, DrivetrainConstants.REAR_LEFT_NAME, DrivetrainConstants.REAR_LEFT_REVERSED),
+                new DcMotorWheelIO(hmap, DrivetrainConstants.REAR_RIGHT_NAME, DrivetrainConstants.REAR_RIGHT_REVERSED),
                 kinematics, DrivetrainConstants.MAX_WHEEL_SPEED_MPS);
     }
 

@@ -12,7 +12,7 @@ import org.firstinspires.ftc.LyonLib.utils.VoltageCompensator;
 public class TurretIO {
     private CRServo turretServo;
     private DcMotor turretEncoder;
-    private AnalogInput hallSensor;
+    // private AnalogInput hallSensor;
 
     private double headingTicks = 0.0;
     private double headingRadiant = 0.0;
@@ -38,7 +38,7 @@ public class TurretIO {
         turretEncoder = hmap.get(DcMotor.class, TurretConstants.TURRET_ENCODEUR_NAME);
 
         turretServo = hmap.get(CRServo.class, TurretConstants.TURRET_NAME);
-        hallSensor = hmap.get(AnalogInput.class, TurretConstants.HALL_SENSOR_NAME);
+        // hallSensor = hmap.get(AnalogInput.class, TurretConstants.HALL_SENSOR_NAME);
 
         turretServo.setDirection(DcMotorSimple.Direction.REVERSE);
         //turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);

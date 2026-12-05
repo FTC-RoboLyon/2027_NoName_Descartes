@@ -3,11 +3,11 @@ import org.firstinspires.ftc.LyonLib.control.ControlMode;
 
 public class HoodConstants {
 
-    public static final ControlMode MainConntrolMode = ControlMode.POSITION_DUTYCYCLE_PID;
-    public static final ControlMode EmergencyConntrolMode = ControlMode.MANUAL_POSITION;
+    public static final ControlMode MainConntrolMode = ControlMode.POSITION_VOLTAGE_PID;
+    public static final ControlMode EmergencyConntrolMode = ControlMode.MANUAL_DUTY_CYCLE;
 
-    public static final String HOOD_SERVO_NAME = "hood";
-    public static final String HOOD_ENCODEUR_NAME = "hoodEncodeur";
+    public static final String HOOD_SERVO_NAME = "hoodServo";
+    public static final String HOOD_ENCODEUR_NAME = "hoodEncoder";
     public static final double HOOD_ENCODEUR_TICK_PER_ROTATION = 8192;
     public static final double HOOD_TICK_PER_RADIANT = (double) 139_264/(6*Math.PI);
     public static final double HOOD_NOMINAL_VOLTAGE = 8 ;

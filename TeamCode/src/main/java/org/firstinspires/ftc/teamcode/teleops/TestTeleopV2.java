@@ -35,7 +35,7 @@ public class TestTeleopV2 extends OpMode{
     private CRServo shooterMotor;
     private double shooterPower;
     private Servo jspCommentTappeler;
-    public static double minHoodPos = 0.7, maxHoodPos = 0.8; //TODO
+    public static double minHoodPos = 0.0, maxHoodPos = 1.0; //TODO
     public double hoodTargetPos = 0.5; //TODO
 
     @Override
@@ -45,7 +45,7 @@ public class TestTeleopV2 extends OpMode{
                 new GamepadExEx(gamepad1), new GamepadExEx(gamepad2), RobotContainer.RobotMode.TELEOP_RED);
         robotContainer.initializeOnlyDrivetrain(hardwareMap);
         initIntakes();
-        initTurret();
+        // initTurret();
         initFeeder();
         initShooter();
     }
@@ -61,7 +61,7 @@ public class TestTeleopV2 extends OpMode{
     {
         robotContainer.periodic();
 
-        turret();
+        // turret();
         shooter();
         intake();
         feeder();
@@ -70,7 +70,9 @@ public class TestTeleopV2 extends OpMode{
     @Override
     public void stop()
     {
-        robotContainer.end();
+        robotContainer.resetCommands();
+        robotContainer.setDriveMode(DriveMode.FRICTION_NEGLECTED);
+
     }
 
     private void initIntakes()
@@ -84,15 +86,15 @@ public class TestTeleopV2 extends OpMode{
 
     private void initFeeder()
     {
-        feederMotor = hardwareMap.get(CRServo.class,"feederMotor");
-        feederMotor.setDirection(CRServo.Direction.FORWARD);
+       feederMotor = hardwareMap.get(CRServo.class,"feederMotor");
+       feederMotor.setDirection(CRServo.Direction.FORWARD);
     }
 
-    private void initTurret()
-    {
-        turretServo = hardwareMap.get(CRServo.class,"turretServo");
-        turretServo.setDirection(CRServo.Direction.FORWARD);
-    }
+    // private void initTurret()
+    // {
+    //     turretServo = hardwareMap.get(CRServo.class,"turretServo");
+    //     turretServo.setDirection(CRServo.Direction.FORWARD);
+    // }
 
     private void initShooter()
     {
@@ -111,11 +113,11 @@ public class TestTeleopV2 extends OpMode{
         backIntakeMotor.setPower(backIntakePower);
     }
 
-    private void turret()
-    {
-        servoPower = -gamepad2.left_stick_x;
-        turretServo.setPower(servoPower);
-    }
+    // private void turret()
+    // {
+    //     servoPower = -gamepad2.left_stick_x;
+    //     turretServo.setPower(servoPower);
+    // }
 
     private void shooter()
     {
@@ -145,14 +147,14 @@ public class TestTeleopV2 extends OpMode{
 
     private void feeder()
     {
-        if(!gamepad2.circle)
-        {
-            feederMotor.setPower(shooterPower);
-        }
-        else
-        {
-            feederMotor.setPower(0.0);
-        }
+       if(!gamepad2.circle)
+       {
+           feederMotor.setPower(shooterPower);
+       }
+       else
+       {
+           feederMotor.setPower(0.0);
+       }
     }
 
     

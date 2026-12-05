@@ -6,6 +6,7 @@ import org.firstinspires.ftc.LyonLib.control.ControlMode;
 import org.firstinspires.ftc.LyonLib.kinematics.Pose2d;
 import org.firstinspires.ftc.LyonLib.control.ControlMode;
 import org.firstinspires.ftc.teamcode.subsystems.localization.localizationConstants;
+import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainConstants;
 import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederConstants;
 @Config
 public class TurretConstants {
@@ -13,8 +14,8 @@ public class TurretConstants {
     public static final ControlMode MainConntrolMode = ControlMode.POSITION_DUTYCYCLE_PID;
     public static final ControlMode EmergencyConntrolMode = ControlMode.MANUAL_POSITION;
 
-    public static final String TURRET_NAME = "turret";
-    public static final String TURRET_ENCODEUR_NAME = FeederConstants.MOTOR_NAME;
+    public static final String TURRET_NAME = "turretServo";
+    public static final String TURRET_ENCODEUR_NAME = DrivetrainConstants.FRONT_RIGHT_NAME;
     public static final String HALL_SENSOR_NAME = "hallSensor";
 
     public static double OFFSET_HEADING = 0.0;//TUNEME

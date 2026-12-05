@@ -11,7 +11,7 @@ public class FlywheelConstants {
 
     public static final ControlMode MainConntrolMode = ControlMode.VELOCITY_DUTYCYCLE_PID_FF;
     public static final ControlMode EmergencyConntrolMode = ControlMode.MANUAL_VELOCITY;
-    public static final String FLYWHEEL_MOTOR_NAME = "flywheel";
+    public static final String FLYWHEEL_MOTOR_NAME = "shooterMotor";
     public static final String FLYWHEEL_ENCODEUR_NAME = DrivetrainConstants.FRONT_LEFT_NAME;
     public static double FLYWHEEL_NOMINAL_VOLTAGE = 12.4;
 

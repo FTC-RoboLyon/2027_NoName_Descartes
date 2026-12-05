@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.subsystems.feeder;
 import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederConstants;
 import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederIO;
 
+import java.util.function.DoubleSupplier;
+
 import org.firstinspires.ftc.LyonLib.control.ControlMode;
 
 import com.seattlesolvers.solverslib.command.SubsystemBase;
@@ -22,6 +24,7 @@ public class FeederSubsystem extends SubsystemBase{
     }
 
     private FeederIO feederIO;
+    private DoubleSupplier manualPowerSupplier;
 
     private WantedState wantedState = WantedState.STAND_BY;
     private SystemState systemState = SystemState.IDLE;
@@ -34,9 +37,26 @@ public class FeederSubsystem extends SubsystemBase{
         this.feederIO = io;
     }
 
+    public void SetManualControlInputs(DoubleSupplier manualSupplier)
+    {
+        this.manualPowerSupplier = manualSupplier;
+    }
+
     public void SetControlMode(ControlMode controlMode)
     {
         this.controlMode = controlMode;
+    }
+
+    public void ToggleControlMode()
+    {
+        if(controlMode == FeederConstants.EmergencyControlMode)
+        {
+            controlMode = FeederConstants.MainControlMode;
+        }
+        else
+        {
+            controlMode = FeederConstants.EmergencyControlMode;
+        }
     }
 
     public void SetWantedState(WantedState wantedState)
@@ -81,7 +101,7 @@ public class FeederSubsystem extends SubsystemBase{
                 break;
 
             case MANUAL_DUTY_CYCLE:
-                //TODO
+                motorPower = manualPowerSupplier.getAsDouble();
                 break;
 
             default:

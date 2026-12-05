@@ -22,15 +22,28 @@ public class Constants {
     public static final GamepadKeys.Button LEFT_DASH_BUTTON = GamepadKeys.Button.LEFT_BUMPER;
 
     // --- Gamepad 2 ---
-    public static final GamepadKeys.Button TRACK_RED_PUBLIC_CELL = GamepadKeys.Button.LEFT_BUMPER;
-    public static final GamepadKeys.Button TRACK_BLUE_OPPOSITE_CELL = GamepadKeys.Button.RIGHT_BUMPER;
-    public static final GamepadKeys.Button STOP_TURRET = GamepadKeys.Button.TRIANGLE;
+    public static final GamepadKeys.Trigger BACK_INTAKE_BUTTON = GamepadKeys.Trigger.LEFT_TRIGGER;
+    public static final GamepadKeys.Trigger FRONT_INTAKE_BUTTON = GamepadKeys.Trigger.RIGHT_TRIGGER;
+    public static final GamepadKeys.Button FEED_BUTTON = GamepadKeys.Button.LEFT_BUMPER;
+    public static final GamepadKeys.Button SHOOT_BUTTON = GamepadKeys.Button.RIGHT_BUMPER;
+    public static final GamepadKeys.Button PREPARE_SHOOT_BUTTON = GamepadKeys.Button.LEFT_STICK_BUTTON;
+    public static final GamepadKeys.Button PREPARE_FEED_BUTTON = GamepadKeys.Button.RIGHT_STICK_BUTTON;
+    public static final GamepadKeys.Button LEFT_ZONE_BUTTON = GamepadKeys.Button.CROSS;
+    public static final GamepadKeys.Button RIGHT_ZONE_BUTTON = GamepadKeys.Button.CIRCLE;
+    
+    public static final GamepadKeys.Button TOGGLE_INTAKE_MODE_BUTTON = GamepadKeys.Button.SQUARE;
+    public static final GamepadKeys.Button TOGGLE_SHOOTER_MODE_BUTTON = GamepadKeys.Button.TRIANGLE;
+    public static final GamepadKeys.Button TOGGLE_FEEDER_MODE_BUTTON = GamepadKeys.Button.TRIANGLE;
+    
 
     // --- Poses ---
     public static final Pose2d BLUE_STARTING_POS = new Pose2d(0.0,0.0,0.0);//TUNEME
     public static final Pose2d RED_STARTING_POS = new Pose2d(0.0,0.0,0.0);
 
     // --- Field ---
+
+    public static double FIELD_LENGTH = 365.75e-2; //in m
+
     // Frame + Hive :
     public static final Pose2d BLUE_FRAME_CENTRE_POS = new Pose2d(2.1149205,1.7908587,0.0);
     public static final Pose2d RED_FRAME_CENTRE_POS = new Pose2d(1.4671965,1.7908587,0.0); 
