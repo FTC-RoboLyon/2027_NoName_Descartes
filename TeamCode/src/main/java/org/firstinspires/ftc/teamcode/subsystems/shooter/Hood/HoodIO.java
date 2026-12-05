@@ -32,12 +32,12 @@ public class HoodIO {
     public void setPosRad(double position)
     {
         position = UtilsRBL.clamp(position, HoodConstants.HOOD_ANGLE_MIN, HoodConstants.HOOD_ANGLE_MAX);
-        hoodServo.setPosition( UtilsRBL.clamp(-1/(HoodConstants.HOOD_ANGLE_MIN - HoodConstants.HOOD_ANGLE_MAX) * (position - HoodConstants.HOOD_ANGLE_MIN), 0.0, 1.0 )); 
+        setPos( UtilsRBL.clamp(-1/(HoodConstants.HOOD_ANGLE_MIN - HoodConstants.HOOD_ANGLE_MAX) * (position - HoodConstants.HOOD_ANGLE_MIN), 0.0, 1.0 )); 
         
         /* 
         Servo Position = 
         s1 − s2
-        -------- (α − a1) + s1
+        ------- (α − a1) + s1
         a1 − a2
         where:
         α = desired angle
