@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode.subsystems.shooter.Flywheel;
 
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+
 
 import org.firstinspires.ftc.LyonLib.utils.UtilsRBL;
 import org.firstinspires.ftc.LyonLib.utils.VoltageCompensator;
@@ -12,7 +14,8 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class FlywheelIO {
 
     private Telemetry telemetry;
-    private DcMotorEx flywheelMotor;
+    private CRServo flywheelMotor;
+    private DcMotorEx flywheelEncodeur;
     private double flywheelMotorPower = 0.0;
     private double flywheelVelocity = 0.0; //In RPM
 
@@ -28,11 +31,12 @@ public class FlywheelIO {
 
     public FlywheelIO (HardwareMap hmap)
     {
-        flywheelMotor = hmap.get(DcMotorEx.class, FlywheelConstants.FLYWHEEL_MOTOR_NAME);
-        flywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        flywheelMotor = hmap.get(CRServo.class, FlywheelConstants.FLYWHEEL_MOTOR_NAME);
         flywheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         flywheelMotor.setPower(0.0);
 
+        flywheelEncodeur = hmap.get(DcMotorEx.class, FlywheelConstants.FLYWHEEL_ENCODEUR_NAME);
+       
         reset();
     }
 
@@ -56,14 +60,14 @@ public class FlywheelIO {
     }
 
     public void reset(){
-        flywheelMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        flywheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        flywheelEncodeur.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        flywheelEncodeur.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         firstIteration = true;
     }
 
     private void calculateFlywheelVelocity(){
-        double currentPos = flywheelMotor.getCurrentPosition();
+        double currentPos = flywheelEncodeur.getCurrentPosition();
         double dPos = currentPos - lastPos; // in ticks
 
         double actualTime = System.nanoTime() / 1.0e9; // in seconds

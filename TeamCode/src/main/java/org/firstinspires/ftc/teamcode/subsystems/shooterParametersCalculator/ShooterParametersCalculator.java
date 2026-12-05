@@ -118,11 +118,11 @@ public class ShooterParametersCalculator {
         shootParam.hoodAngle = hoodInterpolator.get(distanceToTarget);
 
 
-        shootParam.targetPosRobot.xMeters = Math.cos(headingRobot - TurretConstants.offsetHeading) * (shootParam.targetPosField.xMeters - xRobot)
-                + Math.sin(headingRobot - TurretConstants.offsetHeading) * (shootParam.targetPosField.yMeters - yRobot);
+        shootParam.targetPosRobot.xMeters = Math.cos(headingRobot - TurretConstants.OFFSET_HEADING) * (shootParam.targetPosField.xMeters - xRobot)
+                + Math.sin(headingRobot - TurretConstants.OFFSET_HEADING) * (shootParam.targetPosField.yMeters - yRobot);
 
-        shootParam.targetPosRobot.yMeters = -Math.sin(headingRobot - TurretConstants.offsetHeading) * (shootParam.targetPosField.xMeters - xRobot)
-                + Math.cos(headingRobot - TurretConstants.offsetHeading) * (shootParam.targetPosField.yMeters - yRobot);
+        shootParam.targetPosRobot.yMeters = -Math.sin(headingRobot - TurretConstants.OFFSET_HEADING) * (shootParam.targetPosField.xMeters - xRobot)
+                + Math.cos(headingRobot - TurretConstants.OFFSET_HEADING) * (shootParam.targetPosField.yMeters - yRobot);
 
         shootParam.targetTurretAngle = Math.atan2(shootParam.targetPosRobot.yMeters, shootParam.targetPosRobot.xMeters);
     }
