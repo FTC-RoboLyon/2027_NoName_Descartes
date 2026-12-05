@@ -56,7 +56,7 @@ public class FlywheelIO {
 
     public void applyPower(double power)
     {
-        flywheelMotor.setPower(UtilsRBL.clamp(power * (FlywheelConstants.FLYWHEEL_NOMINAL_VOLTAGE/voltage), -1.0, 1.0));
+        flywheelMotor.setPower(UtilsRBL.clamp(-1.0, power * (FlywheelConstants.FLYWHEEL_NOMINAL_VOLTAGE/voltage), 1.0));
     }
 
     public void reset(){

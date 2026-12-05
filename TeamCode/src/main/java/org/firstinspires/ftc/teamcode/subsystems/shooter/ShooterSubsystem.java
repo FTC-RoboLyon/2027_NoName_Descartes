@@ -140,26 +140,26 @@ public class ShooterSubsystem extends SubsystemBase {
             }
             
 
-        // telemetry.addData("allowStateMachine", hoodControlMode.allowsStateMachine() || flywheelControlMode.allowsStateMachine());
+        telemetry.addData("allowStateMachine", hoodControlMode.allowsStateMachine() || flywheelControlMode.allowsStateMachine());
 
         switch (hoodControlMode)
         {
             case MANUAL_POSITION:
 
-                // if (shootNearTrigger.getAsBoolean())
-                //     {
-                //         hoodTargetAngle = HoodConstants.HOOD_ANGLE_NEAR;
-                //     }
+                if (shootNearTrigger.getAsBoolean())
+                    {
+                        hoodTargetAngle = HoodConstants.HOOD_ANGLE_NEAR;
+                    }
                     
-                // if (shootFacedWithCellTrigger.getAsBoolean())
-                //     {
-                //         hoodTargetAngle = HoodConstants.HOOD_ANGLE_FACED_WITH_CELL;
-                //     }
+                if (shootFacedWithCellTrigger.getAsBoolean())
+                    {
+                        hoodTargetAngle = HoodConstants.HOOD_ANGLE_FACED_WITH_CELL;
+                    }
                     
-                // if (shootFromFlowerTrigger.getAsBoolean())
-                //     {
-                //         hoodTargetAngle = HoodConstants.HOOD_ANGLE_FROM_FLOWER;
-                //     }
+                if (shootFromFlowerTrigger.getAsBoolean())
+                    {
+                        hoodTargetAngle = HoodConstants.HOOD_ANGLE_FROM_FLOWER;
+                    }
                     
 
                 hoodIO.setPos(hoodTargetAngle);
@@ -195,32 +195,32 @@ public class ShooterSubsystem extends SubsystemBase {
         switch (flywheelControlMode)
         {
             case MANUAL_VELOCITY:
-                // if (shootNearTrigger.getAsBoolean())
-                //     {
-                //         flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_NEAR;
-                //     }
+                if (shootNearTrigger.getAsBoolean())
+                    {
+                        flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_NEAR;
+                    }
                     
 
-                // if (shootFacedWithCellTrigger.getAsBoolean())
-                //     {
-                //         flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FACED_WITH_CELL;
-                //     }
+                if (shootFacedWithCellTrigger.getAsBoolean())
+                    {
+                        flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FACED_WITH_CELL;
+                    }
                     
 
-                // if (shootFromFlowerTrigger.getAsBoolean())
-                //     {
-                //         flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FROM_FLOWER;
-                //     }
+                if (shootFromFlowerTrigger.getAsBoolean())
+                    {
+                        flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FROM_FLOWER;
+                    }
 
-                // if (stopSupplier.getAsBoolean())
-                //     {
-                //         flywheelTargetSpeed = 0.0;
-                //     }
+                if (stopSupplier.getAsBoolean())
+                    {
+                        flywheelTargetSpeed = 0.0;
+                    }
 
-                // flywheelIO.applyPower(
-                //         flywheelFeedForward.calculate(flywheelTargetSpeed)
-                                // + flywheelPID.calculate(flywheelTargetSpeed, flywheelIO.getFlywheelVelocity())
-                // );
+                flywheelIO.applyPower(
+                        flywheelFeedForward.calculate(flywheelTargetSpeed)
+                                + flywheelPID.calculate(flywheelTargetSpeed, flywheelIO.getFlywheelVelocity())
+                );
                 break;
             case MANUAL_DUTY_CYCLE:
                 flywheelIO.applyPower(flywheelManualVoltage.getAsDouble());
@@ -252,11 +252,11 @@ public class ShooterSubsystem extends SubsystemBase {
             default:
                 throw new IllegalStateException("Unsupported Control Mode used for Flywheel");
         }
-        // telemetry.addData("target speed", flywheelTargetSpeed);
-        // telemetry.addData("real speed", flywheelIO.getFlywheelVelocity());
-        // telemetry.addData("NearSupplier", shootNearTrigger.getAsBoolean());
-        // telemetry.addData("FlowerSupplier", shootFromFlowerTrigger.getAsBoolean());
-        // telemetry.addData("FacedSupplier", shootFacedWithCellTrigger.getAsBoolean());
+        telemetry.addData("target speed", flywheelTargetSpeed);
+        telemetry.addData("real speed", flywheelIO.getFlywheelVelocity());
+        telemetry.addData("NearSupplier", shootNearTrigger.getAsBoolean());
+        telemetry.addData("FlowerSupplier", shootFromFlowerTrigger.getAsBoolean());
+        telemetry.addData("FacedSupplier", shootFacedWithCellTrigger.getAsBoolean());
     }
 
     private void RunStateMachine()

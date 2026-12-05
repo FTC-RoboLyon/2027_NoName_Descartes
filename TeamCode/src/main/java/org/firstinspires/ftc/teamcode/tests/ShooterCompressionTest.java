@@ -71,17 +71,22 @@ public class ShooterCompressionTest extends OpMode {
             shooterSubsystem.setHoodControlMode(ControlMode.MANUAL_POSITION);
         }
 
-        //if (gamepad1.rightTriggerWasPressed())
-          //  {
-            //    shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.SHOOT_PUBLIC_CELL);
-            //}
+        if (gamepad1.aWasPressed())
+           {
+               shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
+            }
             
 
-        //if (gamepad1.leftTriggerWasPressed())
-        //{
-          //  shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.SHOOT_OPPOSITE_CELL); 
+        if (gamepad1.bWasPressed())
+        {
+           shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.STOP); 
             
-       // }
+        }
+        if (gamepad1.xWasPressed()) 
+        {
+            shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.STAND_BY); 
+
+        }
 
 
         Telemetry.addData("flywheel control mode", shooterSubsystem.getFlywheelControlMode());
