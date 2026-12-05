@@ -6,7 +6,7 @@ public class ShooterParametersConstants {
     public static double input2 = 1.0, flywheelSpeed2 = 1.0, hoodAngle2 = 0.0; //TUNEME
     public static double input3 = 2.0, flywheelSpeed3 = 2.0, hoodAngle3 = 0.0; //TUNEME
     public static double input4 = 3.0, flywheelSpeed4 = 3.0, hoodAngle4 = 0.0; //TUNEME
-    public static double input5 = 4.0, flywheelSpeed5 = 4.0, hoodAngle5= 0.0; //TUNEME
+    public static double input5 = 4.0, flywheelSpeed5 = 4.0, hoodAngle5 = 0.0; //TUNEME
     public static double input6 = 5.0, flywheelSpeed6 = 5.0, hoodAngle6 = 0.0; //TUNEME
     public static double input7 = 6.0, flywheelSpeed7 = 6.0, hoodAngle7 = 0.0; //TUNEME
     public static double input8 = 7.0, flywheelSpeed8 = 7.0, hoodAngle8 = 0.0; //TUNEME

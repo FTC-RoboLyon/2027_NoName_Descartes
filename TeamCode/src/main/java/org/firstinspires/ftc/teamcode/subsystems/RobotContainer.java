@@ -181,7 +181,7 @@ public class RobotContainer{
         intake.ConfigureManualSupplier(()-> VictorGamepad.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER));
 
         shooterSubsystem.setFlywheelManualVoltageSupplier(() -> VictorGamepad.getLeftY());
-        shooterSubsystem.setSuppliersManualSpeedSuppliers(
+        shooterSubsystem.setSuppliersManualSpeed(
                 ()-> VictorGamepad.getButton(GamepadKeys.Button.CROSS),
                 ()-> VictorGamepad.getButton(GamepadKeys.Button.CIRCLE),
                 ()-> VictorGamepad.getButton(GamepadKeys.Button.TRIANGLE),

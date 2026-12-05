@@ -4,7 +4,7 @@ import org.firstinspires.ftc.LyonLib.control.ControlMode;
 
 import com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior;
 
-public class FeederConstants {
+public class feederConstants {
     public final static ControlMode MainControlMode = ControlMode.DUTY_CYCLE;
     public final static ControlMode EmergencyControlMode = ControlMode.MANUAL_DUTY_CYCLE;
 

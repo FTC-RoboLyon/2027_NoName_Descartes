@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subsystems.shooter.Flywheel;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.seattlesolvers.solverslib.controller.PIDFController;
+import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainConstants;
 
 import org.firstinspires.ftc.LyonLib.control.ControlMode;
 
@@ -11,6 +12,7 @@ public class FlywheelConstants {
     public static final ControlMode MainConntrolMode = ControlMode.VELOCITY_DUTYCYCLE_PID_FF;
     public static final ControlMode EmergencyConntrolMode = ControlMode.MANUAL_VELOCITY;
     public static final String FLYWHEEL_MOTOR_NAME = "flywheel";
+    public static final String FLYWHEEL_ENCODEUR_NAME = DrivetrainConstants.FRONT_LEFT_NAME;
     public static double FLYWHEEL_NOMINAL_VOLTAGE = 12.4;
 
     public static final double ENCODEUR_MOTOR_RATIO = 1.0;

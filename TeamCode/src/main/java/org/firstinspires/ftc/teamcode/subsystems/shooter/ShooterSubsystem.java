@@ -42,30 +42,16 @@ public class ShooterSubsystem extends SubsystemBase {
         STAND_BY,
         STOP,
 
-        SHOOT_PUBLIC_CELL,
-        SHOOT_OPPOSITE_CELL,
-        SHOOT_PUBLIC_SIDE,
-        SHOOT_OPPOSITE_SIDE
+        SHOOT_TO_TARGET
     }
 
     public enum SystemState
     {
         IDLE,
-        BRAKING_DOWN,
         STOPPED,
 
-        PREPARING_SHOOT_PUBLIC_CELL,
-        PREPARING_SHOOT_OPPOSITE_CELL,
-
-        PREPARING_SHOOT_PUBLIC_SIDE,
-        PREPARING_SHOOT_OPPOSITE_SIDE,
-
-
-        READY_TO_SHOOT_PUBLIC_CELL,
-        READY_TO_SHOOT_OPPOSITE_CELL,
-
-        READY_TO_SHOOT_PUBLIC_SIDE,
-        READY_TO_SHOOT_OPPOSITE_SIDE
+        PREPARING_SHOOT_TARGET,
+        READY_TO_SHOOT_TARGET
     }
 
     private WantedState wantedState = WantedState.STAND_BY;
@@ -105,7 +91,7 @@ public class ShooterSubsystem extends SubsystemBase {
         this.telemetry = telemetry;
     }
 
-    public void setSuppliersManualSpeedSuppliers(BooleanSupplier shootNearTrigger, BooleanSupplier shootFacedWithCellTrigger, BooleanSupplier shootFromFlowerTrigger , BooleanSupplier stopSupplier)
+    public void setSuppliersManualSpeed(BooleanSupplier shootNearTrigger, BooleanSupplier shootFacedWithCellTrigger, BooleanSupplier shootFromFlowerTrigger , BooleanSupplier stopSupplier)
     {
         this.shootNearTrigger = shootNearTrigger;
         this.shootFacedWithCellTrigger = shootFacedWithCellTrigger;
@@ -164,20 +150,11 @@ public class ShooterSubsystem extends SubsystemBase {
                     case IDLE:
                         break;
 
-                    case BRAKING_DOWN:
                     case STOPPED:
-                    case PREPARING_SHOOT_OPPOSITE_SIDE:
-                    case PREPARING_SHOOT_PUBLIC_SIDE:
-                    case PREPARING_SHOOT_OPPOSITE_CELL:
-                    case PREPARING_SHOOT_PUBLIC_CELL:
-
-                        hoodIO.setPosRad(hoodTargetAngle);
+                        hoodIO.setPos(HoodConstants.HOOD_DEFAULT_POS);
                         break;
-
-                    case READY_TO_SHOOT_PUBLIC_CELL:
-                    case READY_TO_SHOOT_OPPOSITE_CELL:
-                    case READY_TO_SHOOT_PUBLIC_SIDE:
-                    case READY_TO_SHOOT_OPPOSITE_SIDE:
+                    case PREPARING_SHOOT_TARGET:
+                    case READY_TO_SHOOT_TARGET:
 
                         hoodIO.setPosRad(hoodTargetAngle);//+ (flywheelTargetSpeed - flywheelIO.getFlywheelVelocity()) * HoodConstants.HOOD_VELOCITY_COMPENSATION);   //for later
                         break;
@@ -231,19 +208,12 @@ public class ShooterSubsystem extends SubsystemBase {
                     case IDLE:
                         break;
 
-                    case BRAKING_DOWN:
                     case STOPPED:
                         flywheelIO.applyPower(0.0);
                         break;
 
-                    case PREPARING_SHOOT_PUBLIC_CELL:
-                    case READY_TO_SHOOT_PUBLIC_CELL:
-                    case PREPARING_SHOOT_OPPOSITE_CELL:
-                    case READY_TO_SHOOT_OPPOSITE_CELL:
-                    case PREPARING_SHOOT_PUBLIC_SIDE:
-                    case READY_TO_SHOOT_PUBLIC_SIDE:
-                    case PREPARING_SHOOT_OPPOSITE_SIDE:
-                    case READY_TO_SHOOT_OPPOSITE_SIDE:
+                    case PREPARING_SHOOT_TARGET:
+                    case READY_TO_SHOOT_TARGET:
                         flywheelIO.applyPower(
                                 flywheelFeedForward.calculate(flywheelTargetSpeed)
                                         + flywheelPID.calculate(flywheelTargetSpeed, flywheelIO.getFlywheelVelocity())
@@ -283,7 +253,7 @@ public class ShooterSubsystem extends SubsystemBase {
 
                 if (systemState != SystemState.STOPPED)
                     {
-                        systemState = SystemState.BRAKING_DOWN;
+                        systemState = SystemState.STOPPED;
                     }
                     
 
@@ -291,47 +261,11 @@ public class ShooterSubsystem extends SubsystemBase {
                 hoodTargetAngle = HoodConstants.HOOD_DEFAULT_POS;
                 break;
 
-            case SHOOT_PUBLIC_CELL:
+            case SHOOT_TO_TARGET:
 
-                if (systemState != SystemState.READY_TO_SHOOT_PUBLIC_CELL)
+                if (systemState != SystemState.READY_TO_SHOOT_TARGET)
                     {
-                        systemState = SystemState.PREPARING_SHOOT_PUBLIC_CELL;
-                    }
-                    
-
-                flywheelTargetSpeed = shooterParametersCalculator.getShootParam().flywheelSpeed;
-                hoodTargetAngle = shooterParametersCalculator.getShootParam().hoodAngle;
-                break;
-
-            case SHOOT_OPPOSITE_CELL:
-
-                if (systemState != SystemState.READY_TO_SHOOT_OPPOSITE_CELL)
-                    {
-                        systemState = SystemState.PREPARING_SHOOT_OPPOSITE_CELL;
-                    }
-                    
-
-                flywheelTargetSpeed = shooterParametersCalculator.getShootParam().flywheelSpeed;
-                hoodTargetAngle = shooterParametersCalculator.getShootParam().hoodAngle;
-                break;
-
-            case SHOOT_PUBLIC_SIDE:
-
-                if (systemState != SystemState.READY_TO_SHOOT_PUBLIC_SIDE)
-                    {
-                        systemState = SystemState.PREPARING_SHOOT_PUBLIC_SIDE;
-                    }
-                    
-
-                flywheelTargetSpeed = shooterParametersCalculator.getShootParam().flywheelSpeed;
-                hoodTargetAngle = shooterParametersCalculator.getShootParam().hoodAngle;
-                break;
-
-            case SHOOT_OPPOSITE_SIDE:
-
-                if (systemState != SystemState.READY_TO_SHOOT_OPPOSITE_SIDE)
-                    {
-                        systemState = SystemState.PREPARING_SHOOT_OPPOSITE_SIDE;
+                        systemState = SystemState.PREPARING_SHOOT_TARGET;
                     }
                     
 
@@ -352,50 +286,16 @@ public class ShooterSubsystem extends SubsystemBase {
             case STOPPED:
                 break;
 
-            case BRAKING_DOWN:
-                if (UtilsRBL.isInRange(flywheelIO.getFlywheelVelocity(), 0.0, FlywheelConstants.FLYWHEEL_TOLERANCE))
+            case PREPARING_SHOOT_TARGET:
+                if (isAtTargetSpeed)
                     {
-                        systemState = SystemState.STOPPED;
+                        systemState = SystemState.READY_TO_SHOOT_TARGET;
                     }
                     
                 break;
 
-            case PREPARING_SHOOT_PUBLIC_CELL:
-                if (isAtTargetSpeed && isAtTargetAngle)
-                    {
-                        systemState = SystemState.READY_TO_SHOOT_PUBLIC_CELL;
-                    }
-                    
+            case READY_TO_SHOOT_TARGET:
                 break;
-
-            case PREPARING_SHOOT_OPPOSITE_CELL:
-                if (isAtTargetSpeed && isAtTargetAngle)
-                    {
-                        systemState = SystemState.READY_TO_SHOOT_OPPOSITE_CELL;
-                    }
-                    
-                break;
-
-            case PREPARING_SHOOT_PUBLIC_SIDE:
-                if (isAtTargetSpeed && isAtTargetAngle)
-                    {
-                        systemState = SystemState.READY_TO_SHOOT_PUBLIC_SIDE;
-                    }
-                    
-                break;
-
-            case PREPARING_SHOOT_OPPOSITE_SIDE:
-                if (isAtTargetSpeed && isAtTargetAngle)
-                    {
-                        systemState = SystemState.READY_TO_SHOOT_OPPOSITE_SIDE;
-                    }
-                    
-                break;
-
-            case READY_TO_SHOOT_PUBLIC_CELL:
-            case READY_TO_SHOOT_OPPOSITE_CELL:
-            case READY_TO_SHOOT_PUBLIC_SIDE:
-            case READY_TO_SHOOT_OPPOSITE_SIDE:
             default:
                 throw new IllegalStateException("System state isn't valid");
         }

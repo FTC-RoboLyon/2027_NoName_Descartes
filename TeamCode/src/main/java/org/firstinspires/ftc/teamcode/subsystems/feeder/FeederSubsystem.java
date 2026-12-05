@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems.feeder;
 
-import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederConstants;
+import org.firstinspires.ftc.teamcode.subsystems.feeder.feederConstants;
 import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederIO;
 
 import org.firstinspires.ftc.LyonLib.control.ControlMode;
@@ -72,7 +72,7 @@ public class FeederSubsystem extends SubsystemBase{
                         break;
 
                     case FEEDING:
-                        motorPower = FeederConstants.FEEDING_POWER;
+                        motorPower = feederConstants.FEEDING_POWER;
                         break;
 
                     default:
