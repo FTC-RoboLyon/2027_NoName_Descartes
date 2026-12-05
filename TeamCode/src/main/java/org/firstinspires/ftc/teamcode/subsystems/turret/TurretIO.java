@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.LyonLib.utils.UtilsRBL;
 import org.firstinspires.ftc.LyonLib.utils.VoltageCompensator;
 
 public class TurretIO {
@@ -67,7 +68,7 @@ public class TurretIO {
     }
     public void applyPower(double power)
     {
-        turretServo.setPower(power * (TurretConstants.TURRET_NOMINAL_VOLTAGE / voltage));
+        turretServo.setPower(UtilsRBL.clamp(-1,power * (TurretConstants.TURRET_NOMINAL_VOLTAGE / voltage), 1));
     }
 
     public void reset()

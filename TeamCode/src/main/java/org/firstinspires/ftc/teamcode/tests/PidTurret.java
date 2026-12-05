@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.tests;
 
 import org.firstinspires.ftc.teamcode.subsystems.turret.TurretIO;
 import org.firstinspires.ftc.LyonLib.control.PidRBL;
+import org.firstinspires.ftc.LyonLib.utils.VoltageCompensator;
 import org.firstinspires.ftc.teamcode.subsystems.turret.TurretConstants;
 
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -24,7 +25,7 @@ public class PidTurret extends OpMode{
     public static double TURRET_KD = 0.0;
     MultipleTelemetry telem;
 
-
+    VoltageCompensator voltageCompensator;
     @Override 
     public void init(){
         telem = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
@@ -38,11 +39,16 @@ public class PidTurret extends OpMode{
         pidTurret.setInputLimits(-Math.PI, Math.PI);
         pidTurret.setContinuous(true);
 
+        voltageCompensator = new VoltageCompensator(hardwareMap);
+
+
     }
 
     
     @Override 
     public void loop(){
+        turret.update();
+
         pidTurret.setGains(TURRET_KP, TURRET_KI , TURRET_KD);
 
         if (gamepad1.aWasPressed())
@@ -65,5 +71,6 @@ public class PidTurret extends OpMode{
         telem.addData("pid output", pidOutput);
         telem.addData("ActualRadians", turret.getHeadingRadiant());
         telem.addData("ActualDegrees", turret.getHeadingDegrees());
+        telem.update();
     }
 }

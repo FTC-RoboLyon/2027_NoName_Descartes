@@ -2,10 +2,15 @@ package org.firstinspires.ftc.teamcode.subsystems.turret;
 
 import com.acmerobotics.dashboard.config.Config;
 
+import org.firstinspires.ftc.LyonLib.control.ControlMode;
 import org.firstinspires.ftc.LyonLib.kinematics.Pose2d;
 import org.firstinspires.ftc.teamcode.subsystems.feeder.feederConstants;
 @Config
 public class TurretConstants {
+    
+    public static final ControlMode MainConntrolMode = ControlMode.POSITION_DUTYCYCLE_PID;
+    public static final ControlMode EmergencyConntrolMode = ControlMode.MANUAL_POSITION;
+
     public static final String TURRET_NAME = "turret";
     public static final String TURRET_ENCODEUR_NAME = feederConstants.MOTOR_NAME;
     public static final String HALL_SENSOR_NAME = "hallSensor";
