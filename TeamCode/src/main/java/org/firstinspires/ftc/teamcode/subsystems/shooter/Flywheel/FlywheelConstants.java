@@ -15,7 +15,7 @@ public class FlywheelConstants {
     public static final String FLYWHEEL_ENCODEUR_NAME = DrivetrainConstants.FRONT_LEFT_NAME;
     public static double FLYWHEEL_NOMINAL_VOLTAGE = 12.4;
 
-    public static final double ENCODEUR_MOTOR_RATIO = 1.0;
+    public static final double ENCODEUR_MOTOR_RATIO = -1.0;
     public static final double FLYWHEEL_TICKS_PER_ROTATION = 8192.0;
 
     public static double FLYWHEEL_MOTOR_KP = 0.0030; //TUNEME

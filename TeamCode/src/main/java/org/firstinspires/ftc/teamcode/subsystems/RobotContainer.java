@@ -116,7 +116,7 @@ public class RobotContainer{
     {
         shooterParametersCalculator = new ShooterParametersCalculator( ()-> drivetrain.getCurrentPose(), telemetry);
 
-        shooter = new ShooterSubsystem(new HoodIO(hmap), new FlywheelIO(hmap, telemetry), shooterParametersCalculator);
+        shooter = new ShooterSubsystem(new HoodIO(hmap), new FlywheelIO(hmap, telemetry), shooterParametersCalculator, telemetry);
         // turret = new TurretSubsystem(new TurretIO(hmap), telemetry, shooterParametersCalculator);
 
         drivetrain = new DrivetrainSubsystem(getDrivetrainIO(hmap), getLocalizer(hmap), new Pose2d(),logger ,telemetry);
@@ -222,7 +222,7 @@ public class RobotContainer{
         //--- Gamepad 1 ---
         //Manual suppliers
         drivetrain.configureManualSuppliers(
-                () -> AlexisGamepad.getLeftY(),
+                () -> -AlexisGamepad.getLeftY(),
                 () -> -AlexisGamepad.getLeftX(),
                 () -> -AlexisGamepad.getRightX() + AlexisGamepad.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) - AlexisGamepad.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER));
 
@@ -249,7 +249,7 @@ public class RobotContainer{
 
         //--- Gamepad 2 ---
         //Manual suppliers
-            intake.ConfigureManualSupplier(()-> VictorGamepad.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER));
+            intake.ConfigureManualSupplier(()-> VictorGamepad.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER)-VictorGamepad.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER));
                
             shooter.setFlywheelManualVoltageSupplier(() -> VictorGamepad.getLeftY());
             shooter.setSuppliersManualSpeed(
@@ -296,6 +296,10 @@ public class RobotContainer{
                 Button RIGHT_ZONE = new GamepadButton(VictorGamepad, Constants.RIGHT_ZONE_BUTTON)
                                 .whenPressed(new SetTargetSideCmd(superstructure, Superstructure.TargetSide.AUDIENCE_SIDE));
             }
+
+            Button TOGGLE_INTAKE_MODE = new GamepadButton(VictorGamepad, Constants.TOGGLE_INTAKE_MODE_BUTTON).whenPressed(()->{superstructure.ToggleIntakeControlMode();});
+            Button TOGGLE_SHOOTER_MODE = new GamepadButton(VictorGamepad, Constants.TOGGLE_SHOOTER_MODE_BUTTON).whenPressed(()->{superstructure.ToggleShooterControlMode();});
+            Button TOGGLE_FEEDER_MODE = new GamepadButton(VictorGamepad, Constants.TOGGLE_FEEDER_MODE_BUTTON).whenPressed(()->{superstructure.ToggleFeederControlMode();});
     }
 
     // --- Subsystems ---

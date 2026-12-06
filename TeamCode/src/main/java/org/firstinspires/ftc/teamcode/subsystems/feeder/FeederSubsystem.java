@@ -126,6 +126,7 @@ public class FeederSubsystem extends SubsystemBase{
         telemetry.addLine("--- Feeder ---");
         telemetry.addData("WantedState", wantedState);
         telemetry.addData("SystemState", systemState);
+        telemetry.addData("ControlMode", controlMode);
         telemetry.addLine("");
     }
 

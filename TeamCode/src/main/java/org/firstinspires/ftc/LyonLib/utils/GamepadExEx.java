@@ -27,5 +27,15 @@ public class GamepadExEx extends GamepadEx{
         return axisValue > thresholdAxisAsButton;
     }
 
+    /**    
+     * Overrides the function of GamepadEx to return the true value of the Y Axis of the Left joystick
+     * @see com.seattlesolvers.solverslib.gamepad.GamepadEx#getLeftY()
+     */
+    @Override
+    public double getLeftY()
+    {
+        return -super.getLeftY();
+    }
+
     private final double thresholdAxisAsButton = 0.5;
 }

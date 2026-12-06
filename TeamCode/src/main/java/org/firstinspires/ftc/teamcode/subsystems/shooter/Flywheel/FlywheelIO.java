@@ -51,7 +51,7 @@ public class FlywheelIO {
         calculateFlywheelVelocity();
         telemetry.addData("consigne", flywheelMotor.getPower());
         voltage = VoltageCompensator.getVoltage();
-        //telemetry.addData("voltage", voltage);
+        telemetry.addData("voltage", voltage);
     }
 
     public void applyPower(double power)

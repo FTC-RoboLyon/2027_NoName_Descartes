@@ -135,6 +135,7 @@ public class IntakeSubsystem extends SubsystemBase {
         telemetry.addLine("--- Intake ---");
         telemetry.addData("WantedState", wantedState);
         telemetry.addData("SystemState", systemState);
+        telemetry.addData("ControlMode", controlMode);
         telemetry.addLine("");
     }
 

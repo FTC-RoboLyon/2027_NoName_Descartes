@@ -28,12 +28,14 @@ public class Constants {
     public static final GamepadKeys.Button SHOOT_BUTTON = GamepadKeys.Button.RIGHT_BUMPER;
     public static final GamepadKeys.Button PREPARE_SHOOT_BUTTON = GamepadKeys.Button.LEFT_STICK_BUTTON;
     public static final GamepadKeys.Button PREPARE_FEED_BUTTON = GamepadKeys.Button.RIGHT_STICK_BUTTON;
-    public static final GamepadKeys.Button LEFT_ZONE_BUTTON = GamepadKeys.Button.CROSS;
-    public static final GamepadKeys.Button RIGHT_ZONE_BUTTON = GamepadKeys.Button.CIRCLE;
+    public static final GamepadKeys.Button LEFT_ZONE_BUTTON = GamepadKeys.Button.DPAD_LEFT;
+    public static final GamepadKeys.Button RIGHT_ZONE_BUTTON = GamepadKeys.Button.DPAD_RIGHT;
     
-    public static final GamepadKeys.Button TOGGLE_INTAKE_MODE_BUTTON = GamepadKeys.Button.SQUARE;
-    public static final GamepadKeys.Button TOGGLE_SHOOTER_MODE_BUTTON = GamepadKeys.Button.TRIANGLE;
-    public static final GamepadKeys.Button TOGGLE_FEEDER_MODE_BUTTON = GamepadKeys.Button.TRIANGLE;
+    public static final GamepadKeys.Button TOGGLE_INTAKE_MODE_BUTTON = GamepadKeys.Button.OPTIONS;
+    public static final GamepadKeys.Button TOGGLE_SHOOTER_MODE_BUTTON = GamepadKeys.Button.START;
+    public static final GamepadKeys.Button TOGGLE_FEEDER_MODE_BUTTON = GamepadKeys.Button.START;
+    public static final GamepadKeys.Button TOGGLE_TURRET_MODE_BUTTON = GamepadKeys.Button.PS;
+
     
 
     // --- Poses ---

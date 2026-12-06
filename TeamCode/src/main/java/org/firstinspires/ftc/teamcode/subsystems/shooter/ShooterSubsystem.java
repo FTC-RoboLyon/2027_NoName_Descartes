@@ -29,7 +29,7 @@ public class ShooterSubsystem extends SubsystemBase {
 
     private PidRBL hoodPID = new PidRBL(HoodConstants.HOOD_KP, HoodConstants.HOOD_KI, HoodConstants.HOOD_KD);
 
-    private BooleanSupplier shootNearTrigger, shootFacedWithCellTrigger, shootFromFlowerTrigger, stopSupplier = ()-> false;
+    private BooleanSupplier shootNearTrigger, shootFacedWithCellTrigger, shootFromFlowerTrigger, stopSupplier;
     private DoubleSupplier flywheelManualVoltage = ()-> 0.0;
 
     private double flywheelTargetSpeed = 0.0;
@@ -143,20 +143,20 @@ public class ShooterSubsystem extends SubsystemBase {
         {
             case MANUAL_POSITION:
 
-                if (shootNearTrigger.getAsBoolean())
-                    {
-                        hoodTargetAngle = HoodConstants.HOOD_ANGLE_NEAR;
-                    }
+                // if (shootNearTrigger.getAsBoolean())
+                //     {
+                //         hoodTargetAngle = HoodConstants.HOOD_ANGLE_NEAR;
+                //     }
                     
-                if (shootFacedWithCellTrigger.getAsBoolean())
-                    {
-                        hoodTargetAngle = HoodConstants.HOOD_ANGLE_FACED_WITH_CELL;
-                    }
+                // if (shootFacedWithCellTrigger.getAsBoolean())
+                //     {
+                //         hoodTargetAngle = HoodConstants.HOOD_ANGLE_FACED_WITH_CELL;
+                //     }
                     
-                if (shootFromFlowerTrigger.getAsBoolean())
-                    {
-                        hoodTargetAngle = HoodConstants.HOOD_ANGLE_FROM_FLOWER;
-                    }
+                // if (shootFromFlowerTrigger.getAsBoolean())
+                //     {
+                //         hoodTargetAngle = HoodConstants.HOOD_ANGLE_FROM_FLOWER;
+                //     }
                     
 
                 hoodIO.setPos(hoodTargetAngle);
@@ -192,27 +192,27 @@ public class ShooterSubsystem extends SubsystemBase {
         switch (flywheelControlMode)
         {
             case MANUAL_VELOCITY:
-                if (shootNearTrigger.getAsBoolean())
-                    {
-                        flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_NEAR;
-                    }
+                // if (shootNearTrigger.getAsBoolean())
+                //     {
+                //         flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_NEAR;
+                //     }
                     
 
-                if (shootFacedWithCellTrigger.getAsBoolean())
-                    {
-                        flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FACED_WITH_CELL;
-                    }
+                // if (shootFacedWithCellTrigger.getAsBoolean())
+                //     {
+                //         flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FACED_WITH_CELL;
+                //     }
                     
 
-                if (shootFromFlowerTrigger.getAsBoolean())
-                    {
-                        flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FROM_FLOWER;
-                    }
+                // if (shootFromFlowerTrigger.getAsBoolean())
+                //     {
+                //         flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FROM_FLOWER;
+                //     }
 
-                if (stopSupplier.getAsBoolean())
-                    {
-                        flywheelTargetSpeed = 0.0;
-                    }
+                // if (stopSupplier.getAsBoolean())
+                //     {
+                //         flywheelTargetSpeed = 0.0;
+                //     }
 
                 flywheelIO.applyPower(
                         flywheelFeedForward.calculate(flywheelTargetSpeed)
@@ -226,10 +226,11 @@ public class ShooterSubsystem extends SubsystemBase {
                 switch (systemState)
                 {
                     case IDLE:
+                        flywheelIO.applyPower(0.0);
                         break;
 
                     case STOPPED:
-                        flywheelIO.applyPower(0.0);
+                        // flywheelIO.applyPower(0.0);
                         break;
 
                     case PREPARING_SHOOT_TARGET:
@@ -241,7 +242,7 @@ public class ShooterSubsystem extends SubsystemBase {
                         break;
 
                     default:
-                        throw new IllegalStateException("System state isn(t valid");
+                        throw new IllegalStateException("System state isn't valid");
                 }
                 break;
             case DISABLED:
@@ -253,11 +254,14 @@ public class ShooterSubsystem extends SubsystemBase {
         telemetry.addLine("--- Shooter ---");
         telemetry.addData("WantedState", wantedState);
         telemetry.addData("SystemState", systemState);
+        telemetry.addData("FlywheelControlMode", flywheelControlMode);
+        telemetry.addData("HoodControlMode", hoodControlMode);
+        telemetry.addLine("");
         telemetry.addData("target speed", flywheelTargetSpeed);
         telemetry.addData("real speed", flywheelIO.getFlywheelVelocity());
-        telemetry.addData("NearSupplier", shootNearTrigger.getAsBoolean());
-        telemetry.addData("FlowerSupplier", shootFromFlowerTrigger.getAsBoolean());
-        telemetry.addData("FacedSupplier", shootFacedWithCellTrigger.getAsBoolean());
+        // telemetry.addData("NearSupplier", shootNearTrigger.getAsBoolean());
+        // telemetry.addData("FlowerSupplier", shootFromFlowerTrigger.getAsBoolean());
+        // telemetry.addData("FacedSupplier", shootFacedWithCellTrigger.getAsBoolean());
         telemetry.addLine("");
     }
 
@@ -267,12 +271,12 @@ public class ShooterSubsystem extends SubsystemBase {
         {
             case STAND_BY:
 
-                if (systemState != SystemState.IDLE)
-                    {
-                        systemState = SystemState.IDLE;
-                    }
+                // if (systemState != SystemState.IDLE)
+                //     {
+                //         systemState = SystemState.IDLE;
+                //     }
                     
-                break;
+                // break;
 
             case STOP:
 

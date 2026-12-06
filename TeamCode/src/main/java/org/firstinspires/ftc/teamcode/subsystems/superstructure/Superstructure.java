@@ -97,7 +97,11 @@ public class Superstructure extends SubsystemBase{
     private FeederSubsystem feeder;
     // private TurretSubsystem turret;
     private ShooterSubsystem shooter;
+
     private ShooterParametersCalculator shootParamsCalculator;
+    private ShooterParametersCalculator.ShootParameters shootParams;
+
+    private boolean shooterInClosedLoop;
 
     private Telemetry telemetry;
 
@@ -139,6 +143,7 @@ public class Superstructure extends SubsystemBase{
         this.targetSide = initTargetSide;
         this.robotMode = robotMode;
         this.telemetry = telemetry;
+        shootParams = shootParamsCalculator.getShootParam();
     }
 
     // --- Subsystems Control Mode ---
@@ -150,6 +155,7 @@ public class Superstructure extends SubsystemBase{
         //turret.SetControlMode(TurretConstants.MainControlMode);
         shooter.setFlywheelControlMode(FlywheelConstants.MainConntrolMode);
         shooter.setHoodControlMode(HoodConstants.MainConntrolMode);
+        shooterInClosedLoop = true;
     }
 
     public void DisableSubsystems()
@@ -174,7 +180,9 @@ public class Superstructure extends SubsystemBase{
 
     public void ToggleShooterControlMode()
     {
-        // shooter.ToggleControlMode();
+        shooter.ToggleHoodControlMode();
+        shooter.ToggleFlywheelControlMode();
+        shooterInClosedLoop = !shooterInClosedLoop;
     }
 
     public void ToggleTurretControlMode()
@@ -193,12 +201,12 @@ public class Superstructure extends SubsystemBase{
             {
                 if(targetSide == TargetSide.AUDIENCE_SIDE)
                 {
-                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.BLUE_FRAME_CENTRE_POS.exp(0.0,-Math.cos(Math.toRadians(30.0)),0.0),
+                    shootParams.targetPosField = new Pose3d(Constants.BLUE_FRAME_CENTRE_POS.exp(0.0,-Math.cos(Math.toRadians(30.0)),0.0),
                                                                                       Constants.FRAME_HEIGHT+Math.sin(Math.toRadians(30.0)*Constants.CELL_HEIGHT),0.0,0.0);
                 }
                 else
                 {
-                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.BLUE_FRAME_CENTRE_POS.exp(0.0,Math.cos(Math.toRadians(30.0)),0.0),
+                    shootParams.targetPosField = new Pose3d(Constants.BLUE_FRAME_CENTRE_POS.exp(0.0,Math.cos(Math.toRadians(30.0)),0.0),
                                                                                       Constants.FRAME_HEIGHT+Math.sin(Math.toRadians(30.0)*Constants.CELL_HEIGHT),0.0,0.0);
                 }
             }
@@ -206,12 +214,12 @@ public class Superstructure extends SubsystemBase{
             {
                 if(targetSide == TargetSide.AUDIENCE_SIDE)
                 {
-                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.RED_FRAME_CENTRE_POS.exp(0.0,-Math.cos(Math.toRadians(30.0)),0.0),
+                    shootParams.targetPosField = new Pose3d(Constants.RED_FRAME_CENTRE_POS.exp(0.0,-Math.cos(Math.toRadians(30.0)),0.0),
                                                                                       Constants.FRAME_HEIGHT+Math.sin(Math.toRadians(30.0)*Constants.CELL_HEIGHT),0.0,0.0);
                 }
                 else
                 {
-                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.RED_FRAME_CENTRE_POS.exp(0.0,Math.cos(Math.toRadians(30.0)),0.0),
+                    shootParams.targetPosField = new Pose3d(Constants.RED_FRAME_CENTRE_POS.exp(0.0,Math.cos(Math.toRadians(30.0)),0.0),
                                                                                       Constants.FRAME_HEIGHT+Math.sin(Math.toRadians(30.0)*Constants.CELL_HEIGHT),0.0,0.0);
                 }
             }
@@ -222,12 +230,12 @@ public class Superstructure extends SubsystemBase{
             {
                 if(targetSide == TargetSide.AUDIENCE_SIDE)
                 {
-                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.FIELD_LENGTH*0.75, Constants.FIELD_LENGTH/4.0, 
+                    shootParams.targetPosField = new Pose3d(Constants.FIELD_LENGTH*0.75, Constants.FIELD_LENGTH/4.0, 
                                                                                       0.0, 0.0, 0.0, 0.0);
                 }
                 else
                 {
-                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.FIELD_LENGTH*0.75, Constants.FIELD_LENGTH*0.75, 
+                    shootParams.targetPosField = new Pose3d(Constants.FIELD_LENGTH*0.75, Constants.FIELD_LENGTH*0.75, 
                                                                                       0.0, 0.0, 0.0, 0.0);
                 }
             }
@@ -235,16 +243,18 @@ public class Superstructure extends SubsystemBase{
             {
                 if(targetSide == TargetSide.AUDIENCE_SIDE)
                 {
-                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.FIELD_LENGTH*0.75, Constants.FIELD_LENGTH/4.0, 
+                    shootParams.targetPosField = new Pose3d(Constants.FIELD_LENGTH*0.75, Constants.FIELD_LENGTH/4.0, 
                                                                                       0.0, 0.0, 0.0, 0.0);
                 }
                 else
                 {
-                    shootParamsCalculator.getShootParam().targetPosField = new Pose3d(Constants.FIELD_LENGTH*0.75, Constants.FIELD_LENGTH*0.75, 
+                    shootParams.targetPosField = new Pose3d(Constants.FIELD_LENGTH*0.75, Constants.FIELD_LENGTH*0.75, 
                                                                                       0.0, 0.0, 0.0, 0.0);
                 }
             }
         }
+
+        shootParamsCalculator.update();
 
         switch(systemSuperState)
         {
@@ -341,8 +351,11 @@ public class Superstructure extends SubsystemBase{
                 break;
         }
 
+        telemetry.addLine("--- Superstructure ---");
         telemetry.addData("WantedSuperstate", wantedSuperState);
         telemetry.addData("SystemSuperState", systemSuperState);
+        telemetry.addLine();
+        telemetry.addData("TargetPose", shootParams.targetPosField.toPose2d().toString());
     }
 
 
@@ -465,7 +478,7 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_SHOOT:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                if((shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET || !shooterInClosedLoop)
                     // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.SHOOT)
                     {
@@ -474,7 +487,7 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_FEED: 
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                if((shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET  || !shooterInClosedLoop)
                     // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.FEED_ALLIANCE_ZONE)
                     {
@@ -483,7 +496,7 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_SHOOT_WHILE_FRONT_INTAKING:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                if((shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET || !shooterInClosedLoop)
                     // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.SHOOT_FRONT_INTAKING)
                     {
@@ -492,7 +505,7 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_SHOOT_WHILE_BACK_INTAKING:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                if((shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET || !shooterInClosedLoop)
                     // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.SHOOT_BACK_INTAKING)
                     {
@@ -501,7 +514,7 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_SHOOT_WHILE_DOUBLE_INTAKING:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                if((shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET  || !shooterInClosedLoop)
                     // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.SHOOT_DOUBLE_INTAKING)
                     {
@@ -510,7 +523,7 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_FEED_WHILE_FRONT_INTAKING:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                if((shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET || !shooterInClosedLoop)
                     // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.FEED_FRONT_INTAKING)
                     {
@@ -519,7 +532,7 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_FEED_WHILE_BACK_INTAKING:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                if((shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET || !shooterInClosedLoop)
                     // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.FEED_BACK_INTAKING)
                     {
@@ -528,7 +541,7 @@ public class Superstructure extends SubsystemBase{
                 break;
 
             case PREPARING_FEED_WHILE_DOUBLE_INTAKING:
-                if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
+                if((shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET || !shooterInClosedLoop)
                     // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.FEED_DOUBLE_INTAKING)
                     {
