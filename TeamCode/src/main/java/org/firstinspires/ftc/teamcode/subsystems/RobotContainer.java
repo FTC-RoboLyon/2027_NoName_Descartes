@@ -52,9 +52,6 @@ import org.firstinspires.ftc.teamcode.subsystems.localization.OdometryWithPinpoi
 import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederIO;
 import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederSubsystem;
 
-import org.firstinspires.ftc.teamcode.subsystems.turret.TurretIO;
-import org.firstinspires.ftc.teamcode.subsystems.turret.TurretSubsystem;
-
 import org.firstinspires.ftc.teamcode.subsystems.superstructure.Superstructure;
 import org.firstinspires.ftc.teamcode.subsystems.superstructure.Superstructure.TargetSide;
 
@@ -120,19 +117,19 @@ public class RobotContainer{
         shooterParametersCalculator = new ShooterParametersCalculator( ()-> drivetrain.getCurrentPose(), telemetry);
 
         shooter = new ShooterSubsystem(new HoodIO(hmap), new FlywheelIO(hmap, telemetry), shooterParametersCalculator);
-        turret = new TurretSubsystem(new TurretIO(hmap), telemetry, shooterParametersCalculator);
+        // turret = new TurretSubsystem(new TurretIO(hmap), telemetry, shooterParametersCalculator);
 
         drivetrain = new DrivetrainSubsystem(getDrivetrainIO(hmap), getLocalizer(hmap), new Pose2d(),logger ,telemetry);
 
         intake = new IntakeSubsystem(new IntakeIO(hmap), telemetry);
         feeder = new FeederSubsystem(new FeederIO(hmap), telemetry);
-        turret = new TurretSubsystem(new TurretIO(hmap), telemetry, shooterParametersCalculator);
+        // turret = new TurretSubsystem(new TurretIO(hmap), telemetry, shooterParametersCalculator);
         shooter = new ShooterSubsystem(new HoodIO(hmap), new FlywheelIO(hmap, telemetry), shooterParametersCalculator, telemetry);
 
         // camera = new CameraSubsystem(hmap.get(Limelight3A.class, "cam_ille"), this, logger, shooterParametersCalculator.getShootParam());
 
         voltageCompensator = new VoltageCompensator(hmap);
-        superstructure = new Superstructure(intake, feeder, turret, shooter, shooterParametersCalculator, TargetSide.OPPOSITE_SIDE, robotMode, telemetry
+        superstructure = new Superstructure(intake, feeder, shooter, shooterParametersCalculator, TargetSide.OPPOSITE_SIDE, robotMode, telemetry
         );
 
     }
@@ -308,7 +305,7 @@ public class RobotContainer{
 
     public static IntakeSubsystem intake;
     public static FeederSubsystem feeder;
-    public static TurretSubsystem turret;
+    // public static TurretSubsystem turret;
     public static ShooterSubsystem shooter;
 
     public static VoltageCompensator voltageCompensator;

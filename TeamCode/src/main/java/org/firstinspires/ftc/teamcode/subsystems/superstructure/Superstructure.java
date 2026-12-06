@@ -11,8 +11,8 @@ import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeConstants;
 import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederConstants;
 
-import org.firstinspires.ftc.teamcode.subsystems.turret.TurretSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.turret.TurretConstants;
+// import org.firstinspires.ftc.teamcode.subsystems.turret.TurretSubsystem;
+// import org.firstinspires.ftc.teamcode.subsystems.turret.TurretConstants;
 
 import org.firstinspires.ftc.teamcode.subsystems.shooter.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.shooter.Hood.HoodConstants;
@@ -95,7 +95,7 @@ public class Superstructure extends SubsystemBase{
 
     private IntakeSubsystem intake;
     private FeederSubsystem feeder;
-    private TurretSubsystem turret;
+    // private TurretSubsystem turret;
     private ShooterSubsystem shooter;
     private ShooterParametersCalculator shootParamsCalculator;
 
@@ -124,7 +124,7 @@ public class Superstructure extends SubsystemBase{
 
     public Superstructure(IntakeSubsystem intake,
                           FeederSubsystem feeder,
-                          TurretSubsystem turret,
+                        //   TurretSubsystem turret,
                           ShooterSubsystem shooter,
                           ShooterParametersCalculator shootParamsCalculator,
                           TargetSide initTargetSide,
@@ -133,7 +133,7 @@ public class Superstructure extends SubsystemBase{
     {
         this.intake = intake;
         this.feeder = feeder;
-        this.turret = turret;
+        // this.turret = turret;
         this.shooter = shooter;
         this.shootParamsCalculator = shootParamsCalculator;
         this.targetSide = initTargetSide;
@@ -251,28 +251,28 @@ public class Superstructure extends SubsystemBase{
             case IDLE:
                 intake.SetWantedState(IntakeSubsystem.WantedState.STAND_BY);
                 feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
-                turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
+                // turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
                 shooter.setWantedState(ShooterSubsystem.WantedState.STAND_BY);
                 break;
 
             case FRONT_INTAKING:
                 intake.SetWantedState(IntakeSubsystem.WantedState.FRONT_INTAKE);
                 feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
-                turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
+                // turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
                 shooter.setWantedState(ShooterSubsystem.WantedState.STAND_BY);
                 break;
 
             case BACK_INTAKING:
                 intake.SetWantedState(IntakeSubsystem.WantedState.BACK_INTAKE);
                 feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
-                turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
+                // turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
                 shooter.setWantedState(ShooterSubsystem.WantedState.STAND_BY);
                 break;
 
             case DOUBLE_INTAKING:
                 intake.SetWantedState(IntakeSubsystem.WantedState.CRAZY_INTAKING);
                 feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
-                turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
+                // turret.setWantedState(TurretSubsystem.WantedState.STAND_BY);
                 shooter.setWantedState(ShooterSubsystem.WantedState.STAND_BY);
                 break;
 
@@ -280,7 +280,7 @@ public class Superstructure extends SubsystemBase{
             case FEEDING:
                 intake.SetWantedState(IntakeSubsystem.WantedState.STAND_BY);
                 feeder.SetWantedState(FeederSubsystem.WantedState.FEED);
-                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                // turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
                 shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
                 break;
 
@@ -288,7 +288,7 @@ public class Superstructure extends SubsystemBase{
             case FEEDING_WHILE_BACK_INTAKING:
                 intake.SetWantedState(IntakeSubsystem.WantedState.BACK_INTAKE);
                 feeder.SetWantedState(FeederSubsystem.WantedState.FEED);
-                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                // turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
                 shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
                 break;
 
@@ -296,7 +296,7 @@ public class Superstructure extends SubsystemBase{
             case FEEDING_WHILE_FRONT_INTAKING:
                 intake.SetWantedState(IntakeSubsystem.WantedState.FRONT_INTAKE);
                 feeder.SetWantedState(FeederSubsystem.WantedState.FEED);
-                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                // turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
                 shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
                 break;
 
@@ -304,7 +304,7 @@ public class Superstructure extends SubsystemBase{
             case FEEDING_WHILE_DOUBLE_INTAKING:
                 intake.SetWantedState(IntakeSubsystem.WantedState.CRAZY_INTAKING);
                 feeder.SetWantedState(FeederSubsystem.WantedState.FEED);
-                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                // turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
                 shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
                 break;
 
@@ -312,7 +312,7 @@ public class Superstructure extends SubsystemBase{
             case PREPARING_FEED:
                 intake.SetWantedState(IntakeSubsystem.WantedState.STAND_BY);
                 feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
-                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                // turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
                 shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
                 break;
 
@@ -320,7 +320,7 @@ public class Superstructure extends SubsystemBase{
             case PREPARING_FEED_WHILE_BACK_INTAKING:
                 intake.SetWantedState(IntakeSubsystem.WantedState.BACK_INTAKE);
                 feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
-                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                // turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
                 shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
                 break;
 
@@ -328,7 +328,7 @@ public class Superstructure extends SubsystemBase{
             case PREPARING_FEED_WHILE_FRONT_INTAKING:
                 intake.SetWantedState(IntakeSubsystem.WantedState.FRONT_INTAKE);
                 feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
-                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                // turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
                 shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
                 break;
 
@@ -336,7 +336,7 @@ public class Superstructure extends SubsystemBase{
             case PREPARING_FEED_WHILE_DOUBLE_INTAKING:
                 intake.SetWantedState(IntakeSubsystem.WantedState.FRONT_INTAKE);
                 feeder.SetWantedState(FeederSubsystem.WantedState.STAND_BY);
-                turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
+                // turret.setWantedState(TurretSubsystem.WantedState.TRACK_TARGET_POS);
                 shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
                 break;
         }
@@ -466,7 +466,7 @@ public class Superstructure extends SubsystemBase{
 
             case PREPARING_SHOOT:
                 if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
+                    // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.SHOOT)
                     {
                         systemSuperState = SystemSuperState.SHOOTING;
@@ -475,7 +475,7 @@ public class Superstructure extends SubsystemBase{
 
             case PREPARING_FEED: 
                 if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
+                    // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.FEED_ALLIANCE_ZONE)
                     {
                         systemSuperState = SystemSuperState.FEEDING;
@@ -484,7 +484,7 @@ public class Superstructure extends SubsystemBase{
 
             case PREPARING_SHOOT_WHILE_FRONT_INTAKING:
                 if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
+                    // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.SHOOT_FRONT_INTAKING)
                     {
                         systemSuperState = SystemSuperState.SHOOTING_WHILE_FRONT_INTAKING;
@@ -493,7 +493,7 @@ public class Superstructure extends SubsystemBase{
 
             case PREPARING_SHOOT_WHILE_BACK_INTAKING:
                 if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
+                    // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.SHOOT_BACK_INTAKING)
                     {
                         systemSuperState = SystemSuperState.SHOOTING_WHILE_BACK_INTAKING;
@@ -502,7 +502,7 @@ public class Superstructure extends SubsystemBase{
 
             case PREPARING_SHOOT_WHILE_DOUBLE_INTAKING:
                 if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
+                    // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.SHOOT_DOUBLE_INTAKING)
                     {
                         systemSuperState = SystemSuperState.SHOOTING_WHILE_DOUBLE_INTAKING;
@@ -511,7 +511,7 @@ public class Superstructure extends SubsystemBase{
 
             case PREPARING_FEED_WHILE_FRONT_INTAKING:
                 if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
+                    // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.FEED_FRONT_INTAKING)
                     {
                         systemSuperState = SystemSuperState.FEEDING_WHILE_FRONT_INTAKING;
@@ -520,7 +520,7 @@ public class Superstructure extends SubsystemBase{
 
             case PREPARING_FEED_WHILE_BACK_INTAKING:
                 if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
+                    // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.FEED_BACK_INTAKING)
                     {
                         systemSuperState = SystemSuperState.FEEDING_WHILE_BACK_INTAKING;
@@ -529,7 +529,7 @@ public class Superstructure extends SubsystemBase{
 
             case PREPARING_FEED_WHILE_DOUBLE_INTAKING:
                 if(shooter.getSystemState() == ShooterSubsystem.SystemState.READY_TO_SHOOT_TARGET //TODO : correct when better state machine
-                    && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
+                    // && turret.getSystemState() == TurretSubsystem.SystemState.LOOKING_AT_TARGET
                     && wantedSuperState == WantedSuperState.FEED_DOUBLE_INTAKING)
                     {
                         systemSuperState = SystemSuperState.FEEDING_WHILE_DOUBLE_INTAKING;
