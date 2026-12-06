@@ -238,6 +238,9 @@ public class SetWantedSuperStateCmd extends CommandBase{
                     adaptedWantedSuperState = WantedSuperState.SHOOT_DOUBLE_INTAKING;
                 }
                 break;
+
+            default: 
+                break;
         }
 
         superstructure.SetWantedSuperState(adaptedWantedSuperState);

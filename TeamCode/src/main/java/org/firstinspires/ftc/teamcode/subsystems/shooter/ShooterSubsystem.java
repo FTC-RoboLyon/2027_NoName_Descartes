@@ -139,9 +139,6 @@ public class ShooterSubsystem extends SubsystemBase {
                 RunStateMachine();
             }
             
-
-        telemetry.addData("allowStateMachine", hoodControlMode.allowsStateMachine() || flywheelControlMode.allowsStateMachine());
-
         switch (hoodControlMode)
         {
             case MANUAL_POSITION:
@@ -252,11 +249,16 @@ public class ShooterSubsystem extends SubsystemBase {
             default:
                 throw new IllegalStateException("Unsupported Control Mode used for Flywheel");
         }
+
+        telemetry.addLine("--- Shooter ---");
+        telemetry.addData("WantedState", wantedState);
+        telemetry.addData("SystemState", systemState);
         telemetry.addData("target speed", flywheelTargetSpeed);
         telemetry.addData("real speed", flywheelIO.getFlywheelVelocity());
         telemetry.addData("NearSupplier", shootNearTrigger.getAsBoolean());
         telemetry.addData("FlowerSupplier", shootFromFlowerTrigger.getAsBoolean());
         telemetry.addData("FacedSupplier", shootFacedWithCellTrigger.getAsBoolean());
+        telemetry.addLine("");
     }
 
     private void RunStateMachine()

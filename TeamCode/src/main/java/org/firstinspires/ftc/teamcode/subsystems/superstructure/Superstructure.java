@@ -340,7 +340,9 @@ public class Superstructure extends SubsystemBase{
                 shooter.setWantedState(ShooterSubsystem.WantedState.SHOOT_TO_TARGET);
                 break;
         }
-        telemetry.addData("supesstate", wantedSuperState);
+
+        telemetry.addData("WantedSuperstate", wantedSuperState);
+        telemetry.addData("SystemSuperState", systemSuperState);
     }
 
 
@@ -351,6 +353,7 @@ public class Superstructure extends SubsystemBase{
         switch(wantedSuperState)
         {
             case STAND_BY:
+                systemSuperState = SystemSuperState.IDLE;
                 break;
 
             case FRONT_INTAKE:

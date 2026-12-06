@@ -6,6 +6,7 @@ import org.firstinspires.ftc.teamcode.subsystems.feeder.FeederIO;
 import java.util.function.DoubleSupplier;
 
 import org.firstinspires.ftc.LyonLib.control.ControlMode;
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
@@ -25,6 +26,7 @@ public class FeederSubsystem extends SubsystemBase{
 
     private FeederIO feederIO;
     private DoubleSupplier manualPowerSupplier;
+    private Telemetry telemetry;
 
     private WantedState wantedState = WantedState.STAND_BY;
     private SystemState systemState = SystemState.IDLE;
@@ -32,9 +34,10 @@ public class FeederSubsystem extends SubsystemBase{
 
     private double motorPower = 0.0;
 
-    public FeederSubsystem(FeederIO io)
+    public FeederSubsystem(FeederIO io, Telemetry telemetry)
     {
         this.feederIO = io;
+        this.telemetry = telemetry;
     }
 
     public void SetManualControlInputs(DoubleSupplier manualSupplier)
@@ -119,6 +122,11 @@ public class FeederSubsystem extends SubsystemBase{
             default:
                 throw new IllegalArgumentException("Unknown Feeder ControlMode used"); 
         }
+
+        telemetry.addLine("--- Feeder ---");
+        telemetry.addData("WantedState", wantedState);
+        telemetry.addData("SystemState", systemState);
+        telemetry.addLine("");
     }
 
     private void RunStateMachine()

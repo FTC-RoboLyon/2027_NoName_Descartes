@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems.intake;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
 import org.firstinspires.ftc.LyonLib.control.ControlMode;
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 import java.util.function.DoubleSupplier;
 
@@ -34,9 +35,12 @@ public class IntakeSubsystem extends SubsystemBase {
     private SystemState systemState =  SystemState.IDLE;
     private ControlMode controlMode = ControlMode.DISABLED;
 
-    public IntakeSubsystem(IntakeIO intakeIO)
+    private Telemetry telemetry;
+
+    public IntakeSubsystem(IntakeIO intakeIO, Telemetry telemetry)
     {
         this.intakeIO = intakeIO;
+        this.telemetry = telemetry;
     }
 
     public void SetControlMode(ControlMode mode)
@@ -127,6 +131,11 @@ public class IntakeSubsystem extends SubsystemBase {
         }
 
         intakeIO.SetPower(frontMotorPower, backMotorPower);
+
+        telemetry.addLine("--- Intake ---");
+        telemetry.addData("WantedState", wantedState);
+        telemetry.addData("SystemState", systemState);
+        telemetry.addLine("");
     }
 
     private void RunStateMachine()

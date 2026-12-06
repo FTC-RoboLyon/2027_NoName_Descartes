@@ -266,6 +266,8 @@ public final class DrivetrainSubsystem extends SubsystemBase
         telemetry.addData("Target",targetHeading);
         telemetry.addData("Heading", UtilsRBL.wrapNegPiToPi(inputs.currentPose.headingRadians));
         telemetry.addData("InputsOverrriden", previousInputsOverriden);
+        telemetry.addData("Drivetrain outputs", output.toString());
+
     }
 
 

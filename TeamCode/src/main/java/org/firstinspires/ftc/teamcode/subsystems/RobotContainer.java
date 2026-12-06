@@ -124,15 +124,16 @@ public class RobotContainer{
 
         drivetrain = new DrivetrainSubsystem(getDrivetrainIO(hmap), getLocalizer(hmap), new Pose2d(),logger ,telemetry);
 
-        intake = new IntakeSubsystem(new IntakeIO(hmap));
-        feeder = new FeederSubsystem(new FeederIO(hmap));
+        intake = new IntakeSubsystem(new IntakeIO(hmap), telemetry);
+        feeder = new FeederSubsystem(new FeederIO(hmap), telemetry);
         turret = new TurretSubsystem(new TurretIO(hmap), telemetry, shooterParametersCalculator);
         shooter = new ShooterSubsystem(new HoodIO(hmap), new FlywheelIO(hmap, telemetry), shooterParametersCalculator, telemetry);
 
         // camera = new CameraSubsystem(hmap.get(Limelight3A.class, "cam_ille"), this, logger, shooterParametersCalculator.getShootParam());
 
         voltageCompensator = new VoltageCompensator(hmap);
-        superstructure = new Superstructure(intake, feeder, turret, shooter, shooterParametersCalculator, TargetSide.OPPOSITE_SIDE, robotMode, telemetry);
+        superstructure = new Superstructure(intake, feeder, turret, shooter, shooterParametersCalculator, TargetSide.OPPOSITE_SIDE, robotMode, telemetry
+        );
 
     }
 
@@ -184,6 +185,7 @@ public class RobotContainer{
     public void start()
     {
         drivetrain.start();
+        drivetrain.setWantedMode(DrivetrainSubsystem.DriveMode.FRICTION_NEGLECTED);
         superstructure.EnableSubsystems();
     }
 
@@ -223,7 +225,7 @@ public class RobotContainer{
         //--- Gamepad 1 ---
         //Manual suppliers
         drivetrain.configureManualSuppliers(
-                () -> -AlexisGamepad.getLeftY(),
+                () -> AlexisGamepad.getLeftY(),
                 () -> -AlexisGamepad.getLeftX(),
                 () -> -AlexisGamepad.getRightX() + AlexisGamepad.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) - AlexisGamepad.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER));
 
