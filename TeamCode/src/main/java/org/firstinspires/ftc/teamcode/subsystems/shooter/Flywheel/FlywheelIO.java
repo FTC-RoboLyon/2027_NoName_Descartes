@@ -32,7 +32,7 @@ public class FlywheelIO {
     public FlywheelIO (HardwareMap hmap)
     {
         flywheelMotor = hmap.get(CRServo.class, FlywheelConstants.FLYWHEEL_MOTOR_NAME);
-        flywheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        flywheelMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         flywheelMotor.setPower(0.0);
 
         flywheelEncodeur = hmap.get(DcMotorEx.class, FlywheelConstants.FLYWHEEL_ENCODEUR_NAME);
@@ -67,7 +67,7 @@ public class FlywheelIO {
     }
 
     private void calculateFlywheelVelocity(){
-        double currentPos = flywheelEncodeur.getCurrentPosition();
+        double currentPos = -flywheelEncodeur.getCurrentPosition();
         double dPos = currentPos - lastPos; // in ticks
 
         double actualTime = System.nanoTime() / 1.0e9; // in seconds
