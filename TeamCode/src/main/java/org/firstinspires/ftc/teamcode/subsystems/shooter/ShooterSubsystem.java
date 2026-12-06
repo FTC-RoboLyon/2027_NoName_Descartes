@@ -127,6 +127,10 @@ public class ShooterSubsystem extends SubsystemBase {
         this.flywheelManualVoltage = flywheelManualVoltage;
     }
 
+    public void reset()
+    {
+        flywheelIO.reset();
+    }
 
     @Override
     public void periodic()

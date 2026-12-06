@@ -74,7 +74,10 @@ public class interpolator extends OpMode{
         flywheel = new FlywheelIO(hardwareMap);
         hood = new HoodIO (hardwareMap);
         parametersCalculator = new ShooterParametersCalculator(() -> drivetrain.getCurrentPose(), telem);
-        parametersCalculator.setTargetPos(new Pose3d(Constants.BLUE_FRAME_CENTRE_POS.exp(0.0,-Math.cos(Math.toRadians(30.0)),0.0),Constants.FRAME_HEIGHT+Math.sin(Math.toRadians(30.0)*Constants.CELL_HEIGHT),0.0,0.0));
+        parametersCalculator.setTargetPos(new Pose3d(Constants.BLUE_FRAME_CENTRE_POS.exp(0.0,-Math.cos(Math.toRadians(30.0)),0.0),
+                                                    Constants.FRAME_HEIGHT+Math.sin(Math.toRadians(30.0)*Constants.CELL_HEIGHT),
+                                                    0.0,
+                                                    0.0));
 
         voltageCompensator = new VoltageCompensator(hardwareMap);
 

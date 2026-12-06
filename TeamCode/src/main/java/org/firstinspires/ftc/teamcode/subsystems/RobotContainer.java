@@ -116,7 +116,6 @@ public class RobotContainer{
     {
         shooterParametersCalculator = new ShooterParametersCalculator( ()-> drivetrain.getCurrentPose(), telemetry);
 
-        shooter = new ShooterSubsystem(new HoodIO(hmap), new FlywheelIO(hmap, telemetry), shooterParametersCalculator, telemetry);
         // turret = new TurretSubsystem(new TurretIO(hmap), telemetry, shooterParametersCalculator);
 
         drivetrain = new DrivetrainSubsystem(getDrivetrainIO(hmap), getLocalizer(hmap), new Pose2d(),logger ,telemetry);
