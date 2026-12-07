@@ -73,7 +73,7 @@ public class TurretIO {
             || (headingRadiant > TurretConstants.TURRET_MAX_ANGLE && power<0)
             )
         {
-            turretServo.setPower(UtilsRBL.clamp(-1,power * (TurretConstants.TURRET_NOMINAL_VOLTAGE / voltage), 1));
+            turretServo.setPower(getVoltageCompensed(power));
         }
     }
 
@@ -82,6 +82,16 @@ public class TurretIO {
         turretServo.setPower(0.0);
         turretEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         turretEncoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+    }
+
+    private double getVoltageCompensed(double power)
+    {
+        double output = power * TurretConstants.TURRET_NOMINAL_VOLTAGE / VoltageCompensator.getVoltage();
+        if (Math.abs(output) > 1.0)
+        {
+            output /= Math.abs(output);
+        }
+        return output;
     }
 
 

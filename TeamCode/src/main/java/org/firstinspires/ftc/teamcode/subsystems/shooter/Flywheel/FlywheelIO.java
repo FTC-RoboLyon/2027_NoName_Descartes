@@ -56,7 +56,7 @@ public class FlywheelIO {
 
     public void applyPower(double power)
     {
-        flywheelMotor.setPower(UtilsRBL.clamp(-1.0, power * (FlywheelConstants.FLYWHEEL_NOMINAL_VOLTAGE/voltage), 1.0));
+        flywheelMotor.setPower(getVoltageCompensed(power));
     }
 
     public void reset(){
@@ -88,5 +88,15 @@ public class FlywheelIO {
         lastTime = actualTime;
         lastSpeed = flywheelVelocity;
 
+    }
+
+    private double getVoltageCompensed(double power)
+    {
+        double output = power * FlywheelConstants.FLYWHEEL_NOMINAL_VOLTAGE / VoltageCompensator.getVoltage();
+        if (Math.abs(output) > 1.0)
+        {
+            output /= Math.abs(output);
+        }
+        return output;
     }
 }
