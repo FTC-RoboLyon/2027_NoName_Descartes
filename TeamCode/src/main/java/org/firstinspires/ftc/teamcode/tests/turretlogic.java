@@ -34,7 +34,6 @@ public class turretlogic extends OpMode{
         telem = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
 
         turretIO = new TurretIO(hardwareMap);
-        turretIO.reset();
         turret = new TurretSubsystem(turretIO, telem, new ShooterParametersCalculator( ()-> posStart , telem)); 
         turret.setTurretManualVoltageSupplier(()-> gamepad1.right_trigger);
         turret.setTurretSuppliers( ()-> gamepad1.aWasPressed(), ()-> gamepad1.bWasPressed(), ()-> gamepad1.yWasPressed(), ()-> gamepad1.xWasPressed());

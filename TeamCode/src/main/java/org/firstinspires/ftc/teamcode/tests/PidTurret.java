@@ -31,7 +31,6 @@ public class PidTurret extends OpMode{
         telem = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
 
         turret = new TurretIO(hardwareMap);
-        turret.reset();
 
         pidTurret = new PidRBL(TURRET_KP, TURRET_KI , TURRET_KD);
         pidTurret.reset(turret.getHeadingTicks());

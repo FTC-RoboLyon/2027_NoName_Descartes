@@ -124,7 +124,8 @@ public class TurretSubsystem extends SubsystemBase {
                 break;
 
             case MANUAL_POSITION:
-                  break;    
+
+                break;    
 
              case POSITION_DUTYCYCLE_PID :
                 
@@ -138,7 +139,7 @@ public class TurretSubsystem extends SubsystemBase {
                     case SEARCHING_TARGET_POS:
                     case LOOKING_AT_TARGET:
 
-                        pidTurret.setSetpoint(parametersCalculator.getShootParam().targetTurretAngle);
+                        pidTurret.setSetpoint(calculateBestTarget(parametersCalculator.getShootParam().targetTurretAngle));
 
                         turretIO.applyPower(pidTurret.calculateWithRealTime(turretIO.getHeadingTicks(), actualTime));
                         break;
@@ -214,24 +215,53 @@ public class TurretSubsystem extends SubsystemBase {
 
 
 
+    // private double calculateBestTarget(double target)
+    // {
+    //     double distance = target - turretIO.getHeadingRadiant();
+    //     if (Math.abs(distance) > Math.PI)
+    //     {
+    //         double wrappedTurrePos = turretIO.getHeadingRadiant() % (2*Math.PI);
+    //         target = target < wrappedTurrePos? target - 2*Math.PI : target + 2*Math.PI;
+    //     }
+    //     if (target > TurretConstants.TURRET_MAX_ANGLE)
+    //     {
+    //         target -= 2*Math.PI;
+    //     }
+    //     if (target < TurretConstants.TURRET_MIN_ANGLE)
+    //     {
+    //         target += 2*Math.PI;
+    //     }
+
+    //     return UtilsRBL.clamp(TurretConstants.TURRET_MIN_ANGLE, target ,TurretConstants.TURRET_MAX_ANGLE);  //just a security for the robot's neck
+    // }
+
     private double calculateBestTarget(double target)
     {
-        double distance = target - turretIO.getHeadingRadiant();
-        if (Math.abs(distance) > Math.PI)
+        double pos = turretIO.getHeadingRadiant();
+
+        double bestTarget = target;
+        double bestDistance = Double.POSITIVE_INFINITY;
+
+        for (int i = -1; i <= 1; i++)
         {
-            double wrappedTurrePos = turretIO.getHeadingRadiant() % 2*Math.PI;
-            target = target < wrappedTurrePos? target - 2*Math.PI : target + 2*Math.PI;
-        }
-        if (target > TurretConstants.TURRET_MAX_ANGLE)
-        {
-            target -= 2*Math.PI;
-        }
-        if (target < TurretConstants.TURRET_MIN_ANGLE)
-        {
-            target += 2*Math.PI;
+            double possibleBestTarget = target + i * 2.0 * Math.PI;
+
+            if (possibleBestTarget < TurretConstants.TURRET_MIN_ANGLE ||
+                possibleBestTarget > TurretConstants.TURRET_MAX_ANGLE)
+            {
+                continue;
+            }
+
+            double distance = Math.abs(possibleBestTarget - pos);
+
+            if (distance < bestDistance)
+            {
+              bestDistance = distance;
+              bestTarget = possibleBestTarget;
+            }
         }
 
-        return UtilsRBL.clamp(TurretConstants.TURRET_MIN_ANGLE, target ,TurretConstants.TURRET_MIN_ANGLE);  //just a security for the robot's neck
+        return UtilsRBL.clamp(TurretConstants.TURRET_MIN_ANGLE, bestTarget, TurretConstants.TURRET_MAX_ANGLE);
     }
     //public void init(){
     //    if (!turretIO.isHallSensorTrigered()){

@@ -68,10 +68,16 @@ public class TurretIO {
     }
     public void applyPower(double power)
     {
-        turretServo.setPower(UtilsRBL.clamp(-1,power * (TurretConstants.TURRET_NOMINAL_VOLTAGE / voltage), 1));
+        if (!isOutOfRange() 
+            || (TurretConstants.TURRET_MIN_ANGLE > headingRadiant && power > 0) 
+            || (headingRadiant > TurretConstants.TURRET_MAX_ANGLE && power<0)
+            )
+        {
+            turretServo.setPower(UtilsRBL.clamp(-1,power * (TurretConstants.TURRET_NOMINAL_VOLTAGE / voltage), 1));
+        }
     }
 
-    public void reset()
+    private void reset()
     {
         turretServo.setPower(0.0);
         turretEncoder.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
