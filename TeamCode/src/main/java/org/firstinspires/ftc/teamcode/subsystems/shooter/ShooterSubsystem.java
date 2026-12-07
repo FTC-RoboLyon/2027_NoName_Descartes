@@ -147,20 +147,20 @@ public class ShooterSubsystem extends SubsystemBase {
         {
             case MANUAL_POSITION:
 
-                // if (shootNearTrigger.getAsBoolean())
-                //     {
-                //         hoodTargetAngle = HoodConstants.HOOD_ANGLE_NEAR;
-                //     }
+                if (shootNearTrigger.getAsBoolean())
+                    {
+                        hoodTargetAngle = HoodConstants.HOOD_ANGLE_NEAR;
+                    }
                     
-                // if (shootFacedWithCellTrigger.getAsBoolean())
-                //     {
-                //         hoodTargetAngle = HoodConstants.HOOD_ANGLE_FACED_WITH_CELL;
-                //     }
+                if (shootFacedWithCellTrigger.getAsBoolean())
+                    {
+                        hoodTargetAngle = HoodConstants.HOOD_ANGLE_FACED_WITH_CELL;
+                    }
                     
-                // if (shootFromFlowerTrigger.getAsBoolean())
-                //     {
-                //         hoodTargetAngle = HoodConstants.HOOD_ANGLE_FROM_FLOWER;
-                //     }
+                if (shootFromFlowerTrigger.getAsBoolean())
+                    {
+                        hoodTargetAngle = HoodConstants.HOOD_ANGLE_FROM_FLOWER;
+                    }
                     
 
                 hoodIO.setPos(hoodTargetAngle);
@@ -175,11 +175,14 @@ public class ShooterSubsystem extends SubsystemBase {
                         break;
 
                     case STOPPED:
+
                         hoodIO.setPos(HoodConstants.HOOD_DEFAULT_POS);
                         break;
+
                     case PREPARING_SHOOT_TARGET:
                     case READY_TO_SHOOT_TARGET:
 
+                        hoodTargetAngle = shooterParametersCalculator.getShootParam().hoodAngle;
                         hoodIO.setPosRad(hoodTargetAngle);//+ (flywheelTargetSpeed - flywheelIO.getFlywheelVelocity()) * HoodConstants.HOOD_VELOCITY_COMPENSATION);   //for later
                         break;
 
@@ -196,27 +199,27 @@ public class ShooterSubsystem extends SubsystemBase {
         switch (flywheelControlMode)
         {
             case MANUAL_VELOCITY:
-                // if (shootNearTrigger.getAsBoolean())
-                //     {
-                //         flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_NEAR;
-                //     }
+                if (shootNearTrigger.getAsBoolean())
+                    {
+                        flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_NEAR;
+                    }
                     
 
-                // if (shootFacedWithCellTrigger.getAsBoolean())
-                //     {
-                //         flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FACED_WITH_CELL;
-                //     }
+                if (shootFacedWithCellTrigger.getAsBoolean())
+                    {
+                        flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FACED_WITH_CELL;
+                    }
                     
 
-                // if (shootFromFlowerTrigger.getAsBoolean())
-                //     {
-                //         flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FROM_FLOWER;
-                //     }
+                if (shootFromFlowerTrigger.getAsBoolean())
+                    {
+                        flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FROM_FLOWER;
+                    }
 
-                // if (stopSupplier.getAsBoolean())
-                //     {
-                //         flywheelTargetSpeed = 0.0;
-                //     }
+                if (stopSupplier.getAsBoolean())
+                    {
+                        flywheelTargetSpeed = 0.0;
+                    }
 
                 flywheelIO.applyPower(
                         flywheelFeedForward.calculate(flywheelTargetSpeed)
@@ -230,15 +233,16 @@ public class ShooterSubsystem extends SubsystemBase {
                 switch (systemState)
                 {
                     case IDLE:
+
+                        break;
+                    case STOPPED:
+                        
                         flywheelIO.applyPower(0.0);
                         break;
-
-                    case STOPPED:
-                        // flywheelIO.applyPower(0.0);
-                        break;
-
                     case PREPARING_SHOOT_TARGET:
                     case READY_TO_SHOOT_TARGET:
+
+                        flywheelTargetSpeed = shooterParametersCalculator.getShootParam().flywheelSpeed;
                         flywheelIO.applyPower(
                                 flywheelFeedForward.calculate(flywheelTargetSpeed)
                                         + flywheelPID.calculate(flywheelTargetSpeed, flywheelIO.getFlywheelVelocity())
@@ -275,12 +279,12 @@ public class ShooterSubsystem extends SubsystemBase {
         {
             case STAND_BY:
 
-                // if (systemState != SystemState.IDLE)
-                //     {
-                //         systemState = SystemState.IDLE;
-                //     }
+                if (systemState != SystemState.IDLE)
+                    {
+                        systemState = SystemState.IDLE;
+                    }
                     
-                // break;
+                break;
 
             case STOP:
 
@@ -288,10 +292,6 @@ public class ShooterSubsystem extends SubsystemBase {
                     {
                         systemState = SystemState.STOPPED;
                     }
-                    
-
-                flywheelTargetSpeed = 0.0;
-                hoodTargetAngle = HoodConstants.HOOD_DEFAULT_POS;
                 break;
 
             case SHOOT_TO_TARGET:
@@ -302,8 +302,6 @@ public class ShooterSubsystem extends SubsystemBase {
                     }
                     
 
-                flywheelTargetSpeed = shooterParametersCalculator.getShootParam().flywheelSpeed;
-                hoodTargetAngle = shooterParametersCalculator.getShootParam().hoodAngle;
                 break;
 
             default:
