@@ -56,13 +56,16 @@ public final class DrivetrainConstants
 
 
     // ---- PID Control ----
-    public static final double DISTANCE_KP = 1.15;
-    public static final double DISTANCE_KI = 0.0;
-    public static final double DISTANCE_KD = 0.0;
+    public static double DISTANCE_KP = 1.15;
+    public static double DISTANCE_KI = 0.0;
+    public static double DISTANCE_KD = 0.0;
+    public static double LINEAR_KS = 0.14;
 
-    public static double HEADING_KP = 10.0;
+    public static double HEADING_KP = 8.0;
     public static double HEADING_KI = 0.0;
-    public static double HEADING_KD = 0.37;
+    public static double HEADING_KD = 0.7;
+    public static double ANGULAR_KS = 0.41;
+
 
     //static-friction feedforward go to pose
     public static final double STATIC_FRICTION_DISTANCE_M = 0.012;
@@ -110,6 +113,15 @@ public final class DrivetrainConstants
     public static double FRONT_LEFT_COEF = 1.0;
     public static double BACK_RIGHT_COEF = 1.0;
     public static double FRONT_RIGHT_COEF = 1.0;
+
+    // ---- Go to pose controller ---
+    public static double MAX_LINEAR_ACCELERATION = MAX_LINEAR_SPEED_MPS/2.0; //m/s
+    public static double MAX_ANGULAR_ACCELERATION = MAX_ANGULAR_SPEED_RAD_PER_SEC*0.75; //rad/s
+    public static double VELOCITY_FRICTION = 0.064; //m/s      Adam value, TUNEME
+    public static double OMEGA_FRICTION = 0.17; //rad/s      Adam value, TUNEME
+    public static double DISTANCE_TOLERANCE = 1.0e-2; //m TUNEME
+    public static double HEADING_TOLERANCE = Math.toRadians(1.0); //m
+    public static double SETTLE_TIME = 0.3; //s
 }
 
 

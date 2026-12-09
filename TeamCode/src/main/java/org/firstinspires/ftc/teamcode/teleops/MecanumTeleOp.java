@@ -95,6 +95,15 @@ public class MecanumTeleOp extends LinearOpMode {
                     drive.OverrideInputs(0.0,1.0,0.0);
                 }
 
+                if(gamepad2.cross)
+                {
+                    drive.OverrideInputs(0.0,0.0,DrivetrainConstants.ANGULAR_KS);
+                }
+                else if (gamepad2.square)
+                {
+                    drive.OverrideInputs(DrivetrainConstants.LINEAR_KS,0.0,0.0);
+                }
+
                 if(gamepad1.dpadUpWasPressed())
                 {
                     drive.UpdatePIDCoefs();
@@ -104,6 +113,10 @@ public class MecanumTeleOp extends LinearOpMode {
                 telemetry.addData("x (m)", "%.3f", p[0]);
                 telemetry.addData("y (m)", "%.3f", p[1]);
                 telemetry.addData("heading (deg)", "%.1f", Math.toDegrees(p[2]));
+                telemetry.addLine();
+                telemetry.addData("HeadingKp", DrivetrainConstants.HEADING_KP);
+                telemetry.addData("HeadingKI", DrivetrainConstants.HEADING_KI);
+                telemetry.addData("HeadingKD", DrivetrainConstants.HEADING_KD);
                 telemetry.update();
             }
         } finally {
