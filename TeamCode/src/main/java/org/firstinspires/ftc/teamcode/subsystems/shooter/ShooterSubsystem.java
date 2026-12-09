@@ -216,15 +216,16 @@ public class ShooterSubsystem extends SubsystemBase {
                         flywheelTargetSpeed = FlywheelConstants.FLYWHEEL_SPEED_FROM_FLOWER;
                     }
 
-                if (stopSupplier.getAsBoolean())
+                double motorPower = flywheelFeedForward.calculate(flywheelTargetSpeed)
+                                + flywheelPID.calculate(flywheelTargetSpeed, flywheelIO.getFlywheelVelocity());
+
+                if (stopSupplier.getAsBoolean() || flywheelTargetSpeed == 0.0)
                     {
+                        motorPower = 0.0;
                         flywheelTargetSpeed = 0.0;
                     }
 
-                flywheelIO.applyPower(
-                        flywheelFeedForward.calculate(flywheelTargetSpeed)
-                                + flywheelPID.calculate(flywheelTargetSpeed, flywheelIO.getFlywheelVelocity())
-                );
+                flywheelIO.applyPower(motorPower);
                 break;
             case MANUAL_DUTY_CYCLE:
                 flywheelIO.applyPower(flywheelManualVoltage.getAsDouble());
@@ -309,7 +310,7 @@ public class ShooterSubsystem extends SubsystemBase {
         }
 
         isAtTargetSpeed = UtilsRBL.isInRange(flywheelIO.getFlywheelVelocity(), flywheelTargetSpeed, FlywheelConstants.FLYWHEEL_TOLERANCE);
-        isAtTargetAngle = UtilsRBL.isInRange(hoodIO.getHoodAngle(), hoodTargetAngle, HoodConstants.HOOD_TOLERANCE);
+        // isAtTargetAngle = UtilsRBL.isInRange(hoodIO.getHoodAngle(), hoodTargetAngle, HoodConstants.HOOD_TOLERANCE);
 
         switch (systemState)
         {

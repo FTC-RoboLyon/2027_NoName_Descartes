@@ -26,6 +26,8 @@ public class ShooterParametersCalculator {
     private double lastRobotHeading = 0.0;
     private double lastTime = 0.0;
 
+    private boolean sotm = false;
+
     private Pose2d robotSpeed = new Pose2d();
     public Pose2d getRobotSpeed(){return robotSpeed;}
 
@@ -35,6 +37,7 @@ public class ShooterParametersCalculator {
 
     private InterpLUT flywheelInterpolator = new InterpLUT();
     private InterpLUT hoodInterpolator = new InterpLUT();
+    private InterpLUT timeOfFlightInterpolator = new InterpLUT();
 
     public class ShootParameters
     {
@@ -105,8 +108,30 @@ public class ShooterParametersCalculator {
         hoodInterpolator.add(ShooterParametersConstants.input19, ShooterParametersConstants.hoodAngle19);
         hoodInterpolator.add(ShooterParametersConstants.input20, ShooterParametersConstants.hoodAngle20);
 
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input1, ShooterParametersConstants.timeOfFlight1);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input2, ShooterParametersConstants.timeOfFlight2);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input3, ShooterParametersConstants.timeOfFlight3);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input4, ShooterParametersConstants.timeOfFlight4);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input5, ShooterParametersConstants.timeOfFlight5);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input6, ShooterParametersConstants.timeOfFlight6);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input7, ShooterParametersConstants.timeOfFlight7);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input8, ShooterParametersConstants.timeOfFlight8);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input9, ShooterParametersConstants.timeOfFlight9);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input10, ShooterParametersConstants.timeOfFlight10);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input11, ShooterParametersConstants.timeOfFlight11);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input12, ShooterParametersConstants.timeOfFlight12);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input13, ShooterParametersConstants.timeOfFlight13);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input14, ShooterParametersConstants.timeOfFlight14);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input15, ShooterParametersConstants.timeOfFlight15);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input16, ShooterParametersConstants.timeOfFlight16);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input17, ShooterParametersConstants.timeOfFlight17);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input18, ShooterParametersConstants.timeOfFlight18);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input19, ShooterParametersConstants.timeOfFlight19);
+        timeOfFlightInterpolator.add(ShooterParametersConstants.input20, ShooterParametersConstants.timeOfFlight20);
+
         flywheelInterpolator.createLUT();
         hoodInterpolator.createLUT();
+        timeOfFlightInterpolator.createLUT();
     }
 
     public void update()
