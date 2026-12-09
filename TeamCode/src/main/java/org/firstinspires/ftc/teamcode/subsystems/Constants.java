@@ -31,7 +31,7 @@ public class Constants {
     public static final GamepadKeys.Button LEFT_ZONE_BUTTON = GamepadKeys.Button.DPAD_LEFT;
     public static final GamepadKeys.Button RIGHT_ZONE_BUTTON = GamepadKeys.Button.DPAD_RIGHT;
     
-    public static final GamepadKeys.Button TOGGLE_INTAKE_MODE_BUTTON = GamepadKeys.Button.OPTIONS;
+    public static final GamepadKeys.Button TOGGLE_INTAKE_MODE_BUTTON = GamepadKeys.Button.SHARE;
     public static final GamepadKeys.Button TOGGLE_SHOOTER_MODE_BUTTON = GamepadKeys.Button.START;
     public static final GamepadKeys.Button TOGGLE_FEEDER_MODE_BUTTON = GamepadKeys.Button.START;
     public static final GamepadKeys.Button TOGGLE_TURRET_MODE_BUTTON = GamepadKeys.Button.PS;

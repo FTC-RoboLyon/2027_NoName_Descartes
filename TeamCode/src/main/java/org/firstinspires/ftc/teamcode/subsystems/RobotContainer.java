@@ -253,10 +253,12 @@ public class RobotContainer{
                
             shooter.setFlywheelManualVoltageSupplier(() -> VictorGamepad.getLeftY());
             shooter.setSuppliersManualSpeed(
-                     ()-> VictorGamepad.wasJustPressed(GamepadKeys.Button.CROSS),
-                     ()-> VictorGamepad.wasJustPressed(GamepadKeys.Button.CIRCLE),
-                     ()-> VictorGamepad.wasJustPressed(GamepadKeys.Button.TRIANGLE),
-                     ()-> VictorGamepad.wasJustPressed(GamepadKeys.Button.SQUARE));
+                     ()-> VictorGamepad.getButton(GamepadKeys.Button.CROSS),
+                     ()-> VictorGamepad.getButton(GamepadKeys.Button.CIRCLE),
+                     ()-> VictorGamepad.getButton(GamepadKeys.Button.TRIANGLE),
+                     ()-> VictorGamepad.getButton(GamepadKeys.Button.SQUARE));
+
+            feeder.SetManualControlInputs(()->VictorGamepad.getRightY());
         
         //Commands
             Trigger BACK_INTAKE = new Trigger(()->VictorGamepad.getAxisAsButton(Constants.BACK_INTAKE_BUTTON))
