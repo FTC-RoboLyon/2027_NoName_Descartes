@@ -309,7 +309,7 @@ public class ShooterSubsystem extends SubsystemBase {
         }
 
         isAtTargetSpeed = UtilsRBL.isInRange(flywheelIO.getFlywheelVelocity(), flywheelTargetSpeed, FlywheelConstants.FLYWHEEL_TOLERANCE);
-        isAtTargetAngle = UtilsRBL.isInRange(hoodIO.getHoodAngle(), hoodTargetAngle, HoodConstants.HOOD_TOLERANCE);
+        // isAtTargetAngle = UtilsRBL.isInRange(hoodIO.getHoodAngle(), hoodTargetAngle, HoodConstants.HOOD_TOLERANCE);
 
         switch (systemState)
         {
