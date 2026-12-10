@@ -19,8 +19,8 @@ public final class DrivetrainConstants
     public static final double WHEEL_RADIUS_METERS = 0.052; // 104 mm mecanum wheel -> 52 mm radius
     public static final double WHEEL_CIRCUMFERENCE_METERS = 2.0 * Math.PI * WHEEL_RADIUS_METERS;
     public static final double DRIVE_GEAR_REDUCTION = 19.2; // motor rotations per wheel rotation
-    public static final double TRACK_WIDTH_METERS = 0.4137; // left-right distance between wheel centers
-    public static final double WHEEL_BASE_METERS = 0.336; // front-back distance between wheel centers
+    public static final double TRACK_WIDTH_METERS = 262.24210036937552e-3; // left-right distance between wheel centers
+    public static final double WHEEL_BASE_METERS = 225.26884566674028e-3; // front-back distance between wheel centers
 
     public static final double TICKS_PER_WHEEL_REV = 537.7; // e.g. goBILDA 19.2:1 yellow jacket
 
@@ -29,7 +29,7 @@ public final class DrivetrainConstants
 
     //  ~= 312 RPM = 5.2 rot/s (motor).
     public static final double MAX_WHEEL_SPEED_MPS = (MAX_GEARBOX_SPEED_RPS) * WHEEL_CIRCUMFERENCE_METERS;
-    public static final double MAX_LINEAR_SPEED_MPS = MAX_WHEEL_SPEED_MPS; // forward/strafe teleop cap
+    public static final double MAX_LINEAR_SPEED_MPS = 1.75; // forward/strafe teleop cap
     public static final double MAX_ANGULAR_SPEED_RAD_PER_SEC =
             MAX_WHEEL_SPEED_MPS / ((TRACK_WIDTH_METERS / 2.0) + (WHEEL_BASE_METERS / 2.0));
 
@@ -95,14 +95,14 @@ public final class DrivetrainConstants
     public static final Pose2d POD2_OFFSETS = new Pose2d(1.2-3, 144.8e-3, Math.toRadians(90.0));
     public static final double POD2_WHEEL_RADIUS = 16e-3; //in m
     public static final double POD2_ENCODER_RESOLUTION = 2000; //in CPR
-    public static final boolean POD2_ENCODER_REVERSED = false;
+    public static final boolean POD2_ENCODER_REVERSED = true;
 
     // ---- OTOS ----
     public static final String OTOS_NAME = "otos";
     public static final double OTOS_X_OFFSET = -43e-3; //in m
     public static final double OTOS_Y_OFFSET = 0.0; //in m
     public static final double OTOS_HEADING_OFFSET = -(Math.PI/2); //in rad
-    public static final double OTOS_ANGULAR_SCALAR = 0.995;
+    public static final double OTOS_ANGULAR_SCALAR = 0.996;
 
 
     // ---- Drivetrain Mathematical Model ----
@@ -120,7 +120,7 @@ public final class DrivetrainConstants
     public static double VELOCITY_FRICTION = 0.064; //m/s      Adam value, TUNEME
     public static double OMEGA_FRICTION = 0.17; //rad/s      Adam value, TUNEME
     public static double DISTANCE_TOLERANCE = 1.0e-2; //m TUNEME
-    public static double HEADING_TOLERANCE = Math.toRadians(1.0); //m
+    public static double HEADING_TOLERANCE = Math.toRadians(1.0); //rad
     public static double SETTLE_TIME = 0.3; //s
 }
 

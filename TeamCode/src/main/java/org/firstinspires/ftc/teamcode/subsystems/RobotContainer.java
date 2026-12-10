@@ -79,11 +79,6 @@ public class RobotContainer{
 
     public RobotContainer(Telemetry telemetry, GamepadExEx gamepad1, GamepadExEx gamepad2, RobotMode robotMode)
     {
-        if (robotMode != RobotMode.TELEOP_BLUE && robotMode != RobotMode.TELEOP_RED)
-        {
-            throw new RuntimeException("Teleop RobotContainer constructor used with a auto RobotMode");
-        }
-
         if (Constants.ROBOT_MODEL != Constants.RobotModel.COMPETITION)
         {
             telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
@@ -98,11 +93,6 @@ public class RobotContainer{
 
     public RobotContainer(Telemetry telemetry, RobotMode robotMode)
     {
-        if (robotMode == RobotMode.TELEOP_BLUE || robotMode == RobotMode.TELEOP_RED)
-        {
-            throw new RuntimeException("Auto RobotContainer constructor used with a Teleop RobotMode");
-        }
-
         if (Constants.ROBOT_MODEL != Constants.RobotModel.COMPETITION)
         {
             telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
@@ -180,10 +170,13 @@ public class RobotContainer{
 
     public void start()
     {
-        shooter.reset();
+        if(shooter != null)
+        {
+            shooter.reset();
+            superstructure.EnableSubsystems();
+        }
         drivetrain.start();
         drivetrain.setWantedMode(DrivetrainSubsystem.DriveMode.FRICTION_NEGLECTED);
-        superstructure.EnableSubsystems();
     }
 
     public void periodic()
@@ -195,7 +188,10 @@ public class RobotContainer{
 
     public void end()
     {
-        superstructure.DisableSubsystems();
+        if(superstructure != null)
+        {
+            superstructure.DisableSubsystems();
+        }
         drivetrain.setWantedMode(DrivetrainSubsystem.DriveMode.DISABLE);
 
         resetCommands();
@@ -351,7 +347,7 @@ public class RobotContainer{
                 hmap, "odoPinpoint", frontPod, strafePod, new Pose2d(0.01, 0.01, 1e-3),0.9997);
 
         OTOS otos = new OTOS(hmap, DrivetrainConstants.OTOS_NAME,
-                0.0, 0.0, 0.0, new Pose2d(0.0,0.0,0.0),0.995);
+                0.0, 0.0, DrivetrainConstants.OTOS_HEADING_OFFSET, new Pose2d(0.0,0.0,0.0),0.995);
 
         MecanumLocalizer localizer = new MecanumLocalizer(logger);
         localizer.AddSensor(odo);
