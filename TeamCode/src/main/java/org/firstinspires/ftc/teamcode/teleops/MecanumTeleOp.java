@@ -154,7 +154,7 @@ public class MecanumTeleOp extends LinearOpMode {
         OdometryWithPinpoint odo = new OdometryWithPinpoint(
                 hardwareMap, "odoPinpoint", frontPod, strafePod, new Pose2d(0.01, 0.01, 1e-3),0.9997);
 
-        OTOS otos = new OTOS(hardwareMap, "otos", 0.0, 0.0, 0.0, new Pose2d(0.0,0.0,0.0),0.995);
+        OTOS otos = new OTOS(hardwareMap, "otos", 0.0, 0.0, 0.0, new Pose2d(0.0,0.0,0.0),DrivetrainConstants.OTOS_ANGULAR_SCALAR, DrivetrainConstants.OTOS_LINEAR_SCALAR);
 
         //NavX navx = new NavX(hardwareMap,"navx", new Pose2d(1e14, 1e14, 0.1));
 

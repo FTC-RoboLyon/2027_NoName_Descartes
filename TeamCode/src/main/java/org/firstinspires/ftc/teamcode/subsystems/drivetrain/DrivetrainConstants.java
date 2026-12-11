@@ -92,7 +92,7 @@ public final class DrivetrainConstants
     public static final boolean POD1_ENCODER_REVERSED = true;
 
     //2nd pod
-    public static final Pose2d POD2_OFFSETS = new Pose2d(1.2-3, 144.8e-3, Math.toRadians(90.0));
+    public static final Pose2d POD2_OFFSETS = new Pose2d(1.2e-3, 144.8e-3, Math.toRadians(90.0));
     public static final double POD2_WHEEL_RADIUS = 16e-3; //in m
     public static final double POD2_ENCODER_RESOLUTION = 2000; //in CPR
     public static final boolean POD2_ENCODER_REVERSED = true;
@@ -103,6 +103,7 @@ public final class DrivetrainConstants
     public static final double OTOS_Y_OFFSET = 0.0; //in m
     public static final double OTOS_HEADING_OFFSET = -(Math.PI/2); //in rad
     public static final double OTOS_ANGULAR_SCALAR = 0.996;
+    public static final double OTOS_LINEAR_SCALAR = 0.9811;
 
 
     // ---- Drivetrain Mathematical Model ----

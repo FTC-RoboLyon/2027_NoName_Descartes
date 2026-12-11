@@ -150,6 +150,13 @@ public final class DrivetrainSubsystem extends SubsystemBase
         this.targetPose = target;
     }
 
+    public boolean hasReachedTarget()
+    {
+        return UtilsRBL.isInRange(inputs.currentPose.xMeters, targetPose.xMeters, DrivetrainConstants.DISTANCE_TOLERANCE)
+                && UtilsRBL.isInRange(inputs.currentPose.yMeters, targetPose.yMeters, DrivetrainConstants.DISTANCE_TOLERANCE)
+                && UtilsRBL.isInRange(inputs.currentPose.headingRadians, targetPose.headingRadians, DrivetrainConstants.HEADING_TOLERANCE);
+    }
+
     /** Loads the trajectory to follow. Switch the wanted mode to PATH_FOLLOWING separately. */
     public void setPath(HolonomicTrajectory path)
     {
@@ -265,6 +272,13 @@ public final class DrivetrainSubsystem extends SubsystemBase
 
         telemetry.addData("Target",targetHeading);
         telemetry.addData("Heading", UtilsRBL.wrapNegPiToPi(inputs.currentPose.headingRadians));
+        if(systemMode == DriveMode.GO_TO_POSE)
+        {
+            telemetry.addData("Xpos", inputs.currentPose.xMeters);
+            telemetry.addData("Ypos", inputs.currentPose.yMeters);
+            telemetry.addData("TargetX", targetPose.xMeters);
+            telemetry.addData("TargetY", targetPose.yMeters);
+        }
         telemetry.addData("InputsOverrriden", previousInputsOverriden);
         telemetry.addData("Drivetrain outputs", output.toString());
 

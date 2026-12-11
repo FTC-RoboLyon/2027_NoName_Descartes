@@ -17,13 +17,14 @@ public class OTOS implements LocalizationSensor {
     private Pose2d StdDev;
 
 
-    public OTOS(HardwareMap hmap, String deviceName, double xOffset, double yOffset, double headingOffset, Pose2d StdDev, double AngularScalar) {
+    public OTOS(HardwareMap hmap, String deviceName, double xOffset, double yOffset, double headingOffset, Pose2d StdDev, double AngularScalar, double LinearScalar) {
         otos = hmap.get(SparkFunOTOS.class, deviceName);
 
         otos.setLinearUnit(DistanceUnit.METER);
         otos.setAngularUnit(AngleUnit.RADIANS);
         otos.setOffset(new SparkFunOTOS.Pose2D(xOffset, yOffset, headingOffset));
         otos.setAngularScalar(AngularScalar);
+        otos.setLinearScalar(LinearScalar);
 
         this.StdDev = StdDev;
         this.deviceName = deviceName;
@@ -86,5 +87,15 @@ public class OTOS implements LocalizationSensor {
     public void SetAngularScalar(double AngularScalar)
     {
         otos.setAngularScalar(AngularScalar);
+    }
+
+    public double GetLinearScalar()
+    {
+        return otos.getLinearScalar();
+    }
+
+    public void SetLinearScalar(double LinearScalar)
+    {
+        otos.setLinearScalar(LinearScalar);
     }
 }

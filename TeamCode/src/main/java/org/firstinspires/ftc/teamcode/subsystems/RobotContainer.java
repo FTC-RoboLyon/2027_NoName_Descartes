@@ -347,7 +347,7 @@ public class RobotContainer{
                 hmap, "odoPinpoint", frontPod, strafePod, new Pose2d(0.01, 0.01, 1e-3),0.9997);
 
         OTOS otos = new OTOS(hmap, DrivetrainConstants.OTOS_NAME,
-                0.0, 0.0, DrivetrainConstants.OTOS_HEADING_OFFSET, new Pose2d(0.0,0.0,0.0),0.995);
+                0.0, 0.0, DrivetrainConstants.OTOS_HEADING_OFFSET, new Pose2d(0.0,0.0,0.0), DrivetrainConstants.OTOS_ANGULAR_SCALAR, DrivetrainConstants.OTOS_LINEAR_SCALAR);
 
         MecanumLocalizer localizer = new MecanumLocalizer(logger);
         localizer.AddSensor(odo);
