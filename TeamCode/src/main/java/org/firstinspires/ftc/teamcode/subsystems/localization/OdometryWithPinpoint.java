@@ -186,7 +186,9 @@ public class OdometryWithPinpoint implements LocalizationSensor {
         public double metersPerCount; //in m/Count
         public double headingCorrectionFactor; //in m
 
-        public OdometryPod(double xOffset, double yOffset, double headingOffset, double wheelRadius, double encoderResolution, boolean reverseEncoder)
+        public double linearScalar;
+
+        public OdometryPod(double xOffset, double yOffset, double headingOffset, double wheelRadius, double encoderResolution, boolean reverseEncoder, double LinearScalar)
         {
             this.xOffset = xOffset;
             this.yOffset = yOffset;
@@ -194,8 +196,9 @@ public class OdometryWithPinpoint implements LocalizationSensor {
             this.wheelRadius = wheelRadius;
             this.encoderResolution = encoderResolution;
             this.reverseEncoder = reverseEncoder;
+            this.linearScalar = LinearScalar;
 
-            this.metersPerCount = 2*Math.PI*this.wheelRadius/this.encoderResolution;
+            this.metersPerCount = 2*Math.PI*this.wheelRadius/this.encoderResolution/this.linearScalar;
             this.headingCorrectionFactor = xOffset*Math.sin(headingOffset) - yOffset*Math.cos(headingOffset);
         }
     }

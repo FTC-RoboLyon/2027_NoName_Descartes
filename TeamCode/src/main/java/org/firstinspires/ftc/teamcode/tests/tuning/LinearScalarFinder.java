@@ -49,11 +49,12 @@ public class LinearScalarFinder extends OpMode {
 
 
     //TUNEME
-    // private OdometryWithPinpoint sensor;
-    private OTOS sensor;
+    private OdometryWithPinpoint sensor;
+    // private OTOS sensor;
 
     private ArrayList<Double> measuredValues = new ArrayList<Double>();
 
+    private OdometryWithPinpoint.OdometryPod pod;
 
     private double calculatedLinearScalar;
 
@@ -61,20 +62,22 @@ public class LinearScalarFinder extends OpMode {
     public void init()
     {
         //TUNEME
-        // OdometryWithPinpoint.OdometryPod frontPod = new OdometryWithPinpoint.OdometryPod(
-            //    DrivetrainConstants.POD1_OFFSETS.xMeters, DrivetrainConstants.POD1_OFFSETS.yMeters, DrivetrainConstants.POD1_OFFSETS.headingRadians,
-            //    DrivetrainConstants.POD1_WHEEL_RADIUS, DrivetrainConstants.POD1_ENCODER_RESOLUTION, DrivetrainConstants.POD1_ENCODER_REVERSED);
-// 
-        // OdometryWithPinpoint.OdometryPod strafePod = new OdometryWithPinpoint.OdometryPod(
-            //    DrivetrainConstants.POD2_OFFSETS.xMeters, DrivetrainConstants.POD2_OFFSETS.yMeters, DrivetrainConstants.POD2_OFFSETS.headingRadians,
-            //    DrivetrainConstants.POD2_WHEEL_RADIUS, DrivetrainConstants.POD2_ENCODER_RESOLUTION, DrivetrainConstants.POD2_ENCODER_REVERSED);
-// 
-        // sensor = new OdometryWithPinpoint(
-        //    hardwareMap, DrivetrainConstants.PINPOINT_NAME, frontPod, strafePod, new Pose2d(0.01, 0.01, 0.001),0.0);
+        OdometryWithPinpoint.OdometryPod frontPod = new OdometryWithPinpoint.OdometryPod(
+               DrivetrainConstants.POD1_OFFSETS.xMeters, DrivetrainConstants.POD1_OFFSETS.yMeters, DrivetrainConstants.POD1_OFFSETS.headingRadians,
+               DrivetrainConstants.POD1_WHEEL_RADIUS, DrivetrainConstants.POD1_ENCODER_RESOLUTION, DrivetrainConstants.POD1_ENCODER_REVERSED, 1.0);
 
-        sensor = new OTOS(hardwareMap, DrivetrainConstants.OTOS_NAME, DrivetrainConstants.OTOS_X_OFFSET, DrivetrainConstants.OTOS_Y_OFFSET, DrivetrainConstants.OTOS_HEADING_OFFSET, new Pose2d(),DrivetrainConstants.OTOS_ANGULAR_SCALAR, DrivetrainConstants.OTOS_LINEAR_SCALAR);
+        OdometryWithPinpoint.OdometryPod strafePod = new OdometryWithPinpoint.OdometryPod(
+               DrivetrainConstants.POD2_OFFSETS.xMeters, DrivetrainConstants.POD2_OFFSETS.yMeters, DrivetrainConstants.POD2_OFFSETS.headingRadians,
+               DrivetrainConstants.POD2_WHEEL_RADIUS, DrivetrainConstants.POD2_ENCODER_RESOLUTION, DrivetrainConstants.POD2_ENCODER_REVERSED, 1.0);
 
-        sensor.Init(new Pose2d());
+        pod = strafePod;
+
+        sensor = new OdometryWithPinpoint(
+           hardwareMap, DrivetrainConstants.PINPOINT_NAME, frontPod, strafePod, new Pose2d(0.01, 0.01, 0.001),0.0);
+
+        // sensor = new OTOS(hardwareMap, DrivetrainConstants.OTOS_NAME, DrivetrainConstants.OTOS_X_OFFSET, DrivetrainConstants.OTOS_Y_OFFSET, DrivetrainConstants.OTOS_HEADING_OFFSET, new Pose2d(),DrivetrainConstants.OTOS_ANGULAR_SCALAR, DrivetrainConstants.OTOS_LINEAR_SCALAR);
+
+        // sensor.Init(new Pose2d());
     }
 
     @Override
@@ -82,7 +85,7 @@ public class LinearScalarFinder extends OpMode {
     {
         sensor.Update();
 
-        telemetry.addData("Current linear scalar : ",sensor.GetLinearScalar());
+        telemetry.addData("Current linear scalar : ", pod.linearScalar);
         telemetry.addData("Calculated linear scalar : ", calculatedLinearScalar);
         telemetry.addData("Nuber of measures", measuredValues.size());
         telemetry.addLine("Press X/square to save a value");
@@ -91,12 +94,12 @@ public class LinearScalarFinder extends OpMode {
         telemetry.addLine("Press A/Cross to calculate a new linear scalar");
         telemetry.addLine("Press Right Bumper to apply the calculated linear scalar to the sensor");
         telemetry.addLine();
-        telemetry.addData("Estimated Pose : ",sensor.GetLastEstimatedPos());
+        telemetry.addData("Estimated Pose : ", sensor.GetLastEstimatedPos());
 
 
-        if (gamepad1.x || gamepad1.square)
+        if (gamepad1.xWasPressed() || gamepad1.squareWasPressed())
         {
-            measuredValues.add(sensor.GetLastEstimatedPos().xMeters);
+            measuredValues.add(sensor.GetLastEstimatedPos().yMeters);
         }
 
         if(gamepad1.bWasPressed() || gamepad1.circleWasPressed())
@@ -121,7 +124,7 @@ public class LinearScalarFinder extends OpMode {
 
         if (gamepad1.right_bumper && calculatedLinearScalar != 0.0)
         {
-            sensor.SetLinearScalar(calculatedLinearScalar);
+            pod.linearScalar = calculatedLinearScalar;
         }
 
 

@@ -56,14 +56,19 @@ public final class DrivetrainConstants
 
 
     // ---- PID Control ----
-    public static double DISTANCE_KP = 1.15;
-    public static double DISTANCE_KI = 0.0;
-    public static double DISTANCE_KD = 0.0;
-    public static double LINEAR_KS = 0.14;
+    public static double FORWARD_KP = 2.1;
+    public static double FORWARD_KI = 0.0;
+    public static double FORWARD_KD = 1.4;
+
+    public static double STRAFE_KP = 1.15;
+    public static double STRAFE_KI = 0.0;
+    public static double STRAFE_KD = 0.0;
 
     public static double HEADING_KP = 8.0;
     public static double HEADING_KI = 0.0;
     public static double HEADING_KD = 0.7;
+
+    public static double LINEAR_KS = 0.14;
     public static double ANGULAR_KS = 0.41;
 
 
@@ -90,12 +95,14 @@ public final class DrivetrainConstants
     public static final double POD1_WHEEL_RADIUS = 16e-3; //in m
     public static final double POD1_ENCODER_RESOLUTION = 2000; //in CPR
     public static final boolean POD1_ENCODER_REVERSED = true;
+    public static final double POD1_LINEAR_SCALAR = 1.0023;
 
     //2nd pod
     public static final Pose2d POD2_OFFSETS = new Pose2d(1.2e-3, 144.8e-3, Math.toRadians(90.0));
     public static final double POD2_WHEEL_RADIUS = 16e-3; //in m
     public static final double POD2_ENCODER_RESOLUTION = 2000; //in CPR
     public static final boolean POD2_ENCODER_REVERSED = true;
+    public static final double POD2_LINEAR_SCALAR = 1.0186;
 
     // ---- OTOS ----
     public static final String OTOS_NAME = "otos";

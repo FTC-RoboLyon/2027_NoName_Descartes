@@ -1,19 +1,10 @@
 package org.firstinspires.ftc.teamcode.autos;
 
-import org.firstinspires.ftc.LyonLib.drive.DriveIO;
-import org.firstinspires.ftc.LyonLib.drive.MecanumDriveIO;
-import org.firstinspires.ftc.LyonLib.kinematics.MecanumKinematics;
-import org.firstinspires.ftc.LyonLib.localization.MecanumLocalizer;
-import org.firstinspires.ftc.LyonLib.localization.RobotLocalizer;
 import org.firstinspires.ftc.LyonLib.kinematics.Pose2d;
 import org.firstinspires.ftc.teamcode.subsystems.RobotContainer;
 import org.firstinspires.ftc.teamcode.subsystems.RobotContainer.RobotMode;
-import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DcMotorWheelIO;
-import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainConstants;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainSubsystem.DriveMode;
-import org.firstinspires.ftc.teamcode.subsystems.localization.OTOS;
-import org.firstinspires.ftc.teamcode.subsystems.localization.OdometryWithPinpoint;
 import org.firstinspires.ftc.LyonLib.utils.GamepadExEx;
 
 
@@ -21,13 +12,13 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.seattlesolvers.solverslib.command.CommandScheduler;
 
 @Autonomous
 public class AdamInfernalSquare extends OpMode{
     RobotContainer robotContainer;
     DrivetrainSubsystem drivetrain;
+
+    int step = 0;
 
     @Override
     public void init()
@@ -43,6 +34,8 @@ public class AdamInfernalSquare extends OpMode{
     {
         robotContainer.start();
         drivetrain.setWantedMode(DriveMode.GO_TO_POSE);
+        step = 1;
+        drivetrain.setTargetPose(new Pose2d(1.570,0.0,0.0));
     }
 
     @Override
@@ -56,29 +49,46 @@ public class AdamInfernalSquare extends OpMode{
     {
         robotContainer.periodic();
 
-        if(gamepad1.triangle)
+        if(drivetrain.isAtTarget())
         {
-            drivetrain.setTargetPose(new Pose2d(1.0,0.0,0.0));
-        }
-        else if(gamepad1.cross)
-        {
-            drivetrain.setTargetPose(new Pose2d(0.0,0.0,0.0));
-        }
-        
-        if(gamepad1.circle)
-        {
-        drivetrain.setWantedMode(DriveMode.GO_TO_POSE);
-        }
-        else if(gamepad1.square)
-        {
-        drivetrain.setWantedMode(DriveMode.DISABLE);
-        }
+            step++;
+            switch(step)
+            {
+                case 5:
+                case 9:
+                    drivetrain.setTargetPose(new Pose2d(1.570,0.0,0.0));
+                    break;
 
-        if(gamepad1.dpad_up)
-        {
-            drivetrain.UpdatePIDCoefs();
-        }
+                case 2:
+                case 6:
+                case 10:
+                    drivetrain.setTargetPose(new Pose2d(1.570,3.141,0.0));
+                    break;
 
-        telemetry.addData("HasReachedTarget",drivetrain.hasReachedTarget());
+                case 3:
+                case 7:
+                case 11:
+                    drivetrain.setTargetPose(new Pose2d(-1.570,3.141,0.0));
+                    break;
+
+                case 4:
+                case 8:
+                case 12:
+                    drivetrain.setTargetPose(new Pose2d(-1.570,0.0,0.0));
+                    break;
+
+                case 13:
+                    drivetrain.setTargetPose(new Pose2d(0.23147,0.0,0.0));
+                    break;
+
+                case 14:
+                    drivetrain.setWantedMode(DriveMode.DISABLE);
+                    drivetrain.setTargetPose(new Pose2d(5553,23147,26796));
+                    break;
+
+                default:
+                    throw new IllegalArgumentException(step+"th step unknown");
+            }
+        }
     }
 }
