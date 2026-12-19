@@ -13,6 +13,10 @@ public class Constants {
         DEMO
     }
     public static final RobotModel ROBOT_MODEL = RobotModel.TRAINING;
+
+    public static final double ROBOT_HEIGHT = 0.0; // MESUREME
+    public static final double ROBOT_LENGHT = 447.921831693; // MILLIMETER
+    public static final double ROBOT_WIDTH = 436.0;// MILLIMETER
     // --- Gamepad 1 ---
     public static final GamepadKeys.Button PI2_CCW_BUTTON = GamepadKeys.Button.SQUARE;
     public static final GamepadKeys.Button PI2_CW_BUTTON = GamepadKeys.Button.CIRCLE;
