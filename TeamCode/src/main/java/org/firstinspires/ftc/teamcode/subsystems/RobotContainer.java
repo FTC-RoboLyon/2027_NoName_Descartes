@@ -108,7 +108,7 @@ public class RobotContainer{
 
         // turret = new TurretSubsystem(new TurretIO(hmap), telemetry, shooterParametersCalculator);
 
-        drivetrain = new DrivetrainSubsystem(getDrivetrainIO(hmap), getLocalizer(hmap), new Pose2d(),logger ,telemetry);
+        drivetrain = new DrivetrainSubsystem(getDrivetrainIO(hmap), getLocalizer(hmap), new Pose2d(Constants.ROBOT_LENGHT/2, Constants.ROBOT_WIDTH/2, 0.0),logger ,telemetry);
 
         intake = new IntakeSubsystem(new IntakeIO(hmap), telemetry);
         feeder = new FeederSubsystem(new FeederIO(hmap), telemetry);
