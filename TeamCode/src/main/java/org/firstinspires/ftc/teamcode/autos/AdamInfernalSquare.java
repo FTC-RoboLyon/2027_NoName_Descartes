@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.autos;
 import org.firstinspires.ftc.LyonLib.kinematics.Pose2d;
 import org.firstinspires.ftc.teamcode.subsystems.RobotContainer;
 import org.firstinspires.ftc.teamcode.subsystems.RobotContainer.RobotMode;
+import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainConstants;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainSubsystem.DriveMode;
 import org.firstinspires.ftc.LyonLib.utils.GamepadExEx;
@@ -35,7 +36,7 @@ public class AdamInfernalSquare extends OpMode{
         robotContainer.start();
         drivetrain.setWantedMode(DriveMode.GO_TO_POSE);
         step = 1;
-        drivetrain.setTargetPose(new Pose2d(1.570,0.0,0.0));
+        drivetrain.setTargetPose(new Pose2d(1.5115+DrivetrainConstants.ROBOT_LENTGH/2.0,0.0,0.0));
     }
 
     @Override
@@ -55,33 +56,29 @@ public class AdamInfernalSquare extends OpMode{
             switch(step)
             {
                 case 5:
-                case 9:
-                    drivetrain.setTargetPose(new Pose2d(1.570,0.0,0.0));
+                    drivetrain.setTargetPose(new Pose2d(1.5115+DrivetrainConstants.ROBOT_LENTGH/2.0,0.0,0.0));
                     break;
 
                 case 2:
                 case 6:
-                case 10:
-                    drivetrain.setTargetPose(new Pose2d(1.570,3.141,0.0));
+                    drivetrain.setTargetPose(new Pose2d(1.5115+DrivetrainConstants.ROBOT_LENTGH/2,-3.018,0.0));
                     break;
 
                 case 3:
                 case 7:
-                case 11:
-                    drivetrain.setTargetPose(new Pose2d(-1.570,3.141,0.0));
+                    drivetrain.setTargetPose(new Pose2d(-1.4865+DrivetrainConstants.ROBOT_LENTGH/2.0,-3.018,0.0));
                     break;
 
                 case 4:
                 case 8:
-                case 12:
-                    drivetrain.setTargetPose(new Pose2d(-1.570,0.0,0.0));
+                    drivetrain.setTargetPose(new Pose2d(-1.4865+DrivetrainConstants.ROBOT_LENTGH/2.0,0.0,0.0));
                     break;
 
-                case 13:
-                    drivetrain.setTargetPose(new Pose2d(0.23147,0.0,0.0));
+                case 9:
+                    drivetrain.setTargetPose(new Pose2d(1.0,0,0.0));
                     break;
 
-                case 14:
+                case 10:
                     drivetrain.setWantedMode(DriveMode.DISABLE);
                     drivetrain.setTargetPose(new Pose2d(5553,23147,26796));
                     break;

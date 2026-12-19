@@ -249,10 +249,10 @@ public class RobotContainer{
                
             shooter.setFlywheelManualVoltageSupplier(() -> VictorGamepad.getLeftY());
             shooter.setSuppliersManualSpeed(
-                     ()-> VictorGamepad.getButton(GamepadKeys.Button.CROSS),
-                     ()-> VictorGamepad.getButton(GamepadKeys.Button.CIRCLE),
-                     ()-> VictorGamepad.getButton(GamepadKeys.Button.TRIANGLE),
-                     ()-> VictorGamepad.getButton(GamepadKeys.Button.SQUARE));
+                     ()-> false,
+                     ()-> VictorGamepad.getButton(GamepadKeys.Button.RIGHT_BUMPER),
+                     ()-> false,//VictorGamepad.getButton(GamepadKeys.Button.TRIANGLE),
+                     ()-> VictorGamepad.getButton(GamepadKeys.Button.LEFT_BUMPER));
 
             feeder.SetManualControlInputs(()->VictorGamepad.getRightY());
         
@@ -265,9 +265,9 @@ public class RobotContainer{
                                              .whenActive(new SetWantedSuperStateCmd(superstructure, Superstructure.WantedSuperState.FRONT_INTAKE))
                                              .whenInactive(new StopSuperFrontIntakeCmd(superstructure));
 
-            Button FEED = new GamepadButton(VictorGamepad, Constants.FEED_BUTTON)
-                                .whenPressed(new SetWantedSuperStateCmd(superstructure, Superstructure.WantedSuperState.FEED_ALLIANCE_ZONE))
-                                .whenReleased(new StopSuperShooterCmd(superstructure));
+            // Button FEED = new GamepadButton(VictorGamepad, Constants.FEED_BUTTON)
+            //                     .whenPressed(new SetWantedSuperStateCmd(superstructure, Superstructure.WantedSuperState.FEED_ALLIANCE_ZONE))
+            //                     .whenReleased(new StopSuperShooterCmd(superstructure));
             Button SHOOT = new GamepadButton(VictorGamepad, Constants.SHOOT_BUTTON)
                                 .whenPressed(new SetWantedSuperStateCmd(superstructure, Superstructure.WantedSuperState.SHOOT))
                                 .whenReleased(new StopSuperShooterCmd(superstructure));
@@ -337,11 +337,11 @@ public class RobotContainer{
     {
         OdometryWithPinpoint.OdometryPod frontPod = new OdometryWithPinpoint.OdometryPod(
                 DrivetrainConstants.POD1_OFFSETS.xMeters, DrivetrainConstants.POD1_OFFSETS.yMeters, DrivetrainConstants.POD1_OFFSETS.headingRadians,
-                DrivetrainConstants.POD1_WHEEL_RADIUS, DrivetrainConstants.POD1_ENCODER_RESOLUTION, DrivetrainConstants.POD1_ENCODER_REVERSED, DrivetrainConstants.POD1_ENCODER_RESOLUTION);
+                DrivetrainConstants.POD1_WHEEL_RADIUS, DrivetrainConstants.POD1_ENCODER_RESOLUTION, DrivetrainConstants.POD1_ENCODER_REVERSED, DrivetrainConstants.POD1_LINEAR_SCALAR);
 
         OdometryWithPinpoint.OdometryPod strafePod = new OdometryWithPinpoint.OdometryPod(
                 DrivetrainConstants.POD2_OFFSETS.xMeters, DrivetrainConstants.POD2_OFFSETS.yMeters, DrivetrainConstants.POD2_OFFSETS.headingRadians,
-                DrivetrainConstants.POD2_WHEEL_RADIUS, DrivetrainConstants.POD2_ENCODER_RESOLUTION, DrivetrainConstants.POD2_ENCODER_REVERSED, DrivetrainConstants.POD2_ENCODER_RESOLUTION);
+                DrivetrainConstants.POD2_WHEEL_RADIUS, DrivetrainConstants.POD2_ENCODER_RESOLUTION, DrivetrainConstants.POD2_ENCODER_REVERSED, DrivetrainConstants.POD2_LINEAR_SCALAR);
 
         OdometryWithPinpoint odo = new OdometryWithPinpoint(
                 hmap, "odoPinpoint", frontPod, strafePod, new Pose2d(0.0, 0.0, 0.0),0.9997);

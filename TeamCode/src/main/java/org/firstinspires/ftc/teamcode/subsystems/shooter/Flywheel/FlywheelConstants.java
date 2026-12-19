@@ -9,8 +9,8 @@ import org.firstinspires.ftc.LyonLib.control.ControlMode;
 @Config
 public class FlywheelConstants {
 
-    public static final ControlMode MainConntrolMode = ControlMode.VELOCITY_DUTYCYCLE_PID_FF;
-    public static final ControlMode EmergencyConntrolMode = ControlMode.MANUAL_VELOCITY;
+    public static final ControlMode MainConntrolMode = ControlMode.MANUAL_VELOCITY;
+    public static final ControlMode EmergencyConntrolMode = ControlMode.MANUAL_DUTY_CYCLE;
     public static final String FLYWHEEL_MOTOR_NAME = "shooterMotor";
     public static final String FLYWHEEL_ENCODEUR_NAME = DrivetrainConstants.FRONT_LEFT_NAME;
     public static double FLYWHEEL_NOMINAL_VOLTAGE = 12.4;
@@ -30,7 +30,7 @@ public class FlywheelConstants {
     public static double FLYWHEEL_TOLERANCE = 50; //TUNEME
 
     public static double FLYWHEEL_SPEED_NEAR = 1000; //TUNEME IN RPM
-    public static double FLYWHEEL_SPEED_FACED_WITH_CELL = 1500; //TUNEME IN RPM
+    public static double FLYWHEEL_SPEED_FACED_WITH_CELL = 1650; //TUNEME IN RPM
     public static double FLYWHEEL_SPEED_FROM_FLOWER = 2000; //TUNEME IN RPM
 
 

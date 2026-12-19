@@ -198,7 +198,7 @@ public class OdometryWithPinpoint implements LocalizationSensor {
             this.reverseEncoder = reverseEncoder;
             this.linearScalar = LinearScalar;
 
-            this.metersPerCount = 2*Math.PI*this.wheelRadius/this.encoderResolution/this.linearScalar;
+            this.metersPerCount = 2*Math.PI*this.wheelRadius/this.encoderResolution;///this.linearScalar;
             this.headingCorrectionFactor = xOffset*Math.sin(headingOffset) - yOffset*Math.cos(headingOffset);
         }
     }

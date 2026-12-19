@@ -33,8 +33,8 @@ public class Constants {
     
     public static final GamepadKeys.Button TOGGLE_INTAKE_MODE_BUTTON = GamepadKeys.Button.SHARE;
     public static final GamepadKeys.Button TOGGLE_SHOOTER_MODE_BUTTON = GamepadKeys.Button.START;
-    public static final GamepadKeys.Button TOGGLE_FEEDER_MODE_BUTTON = GamepadKeys.Button.START;
-    public static final GamepadKeys.Button TOGGLE_TURRET_MODE_BUTTON = GamepadKeys.Button.PS;
+    public static final GamepadKeys.Button TOGGLE_FEEDER_MODE_BUTTON = GamepadKeys.Button.PS;
+    // public static final GamepadKeys.Button TOGGLE_TURRET_MODE_BUTTON = GamepadKeys.Button.PS;
 
     
 

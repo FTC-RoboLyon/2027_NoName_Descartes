@@ -101,7 +101,7 @@ public class Superstructure extends SubsystemBase{
     private ShooterParametersCalculator shootParamsCalculator;
     private ShooterParametersCalculator.ShootParameters shootParams;
 
-    private boolean shooterInClosedLoop;
+    private boolean shooterInClosedLoop = false;
 
     private Telemetry telemetry;
 
@@ -155,7 +155,7 @@ public class Superstructure extends SubsystemBase{
         //turret.SetControlMode(TurretConstants.MainControlMode);
         shooter.setFlywheelControlMode(FlywheelConstants.MainConntrolMode);
         shooter.setHoodControlMode(HoodConstants.MainConntrolMode);
-        shooterInClosedLoop = true;
+        shooterInClosedLoop = false;
     }
 
     public void DisableSubsystems()

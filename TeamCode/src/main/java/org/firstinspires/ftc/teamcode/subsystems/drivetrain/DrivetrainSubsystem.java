@@ -63,10 +63,16 @@ public final class DrivetrainSubsystem extends SubsystemBase
 
 
     // GO_TO_POSE: PID on distance-to-target, and a continuous PID on heading.
-    private final PidRBL distanceController = new PidRBL(
-            DrivetrainConstants.DISTANCE_KP,
-            DrivetrainConstants.DISTANCE_KI,
-            DrivetrainConstants.DISTANCE_KD);
+    private final PidRBL forwardController = new PidRBL(
+            DrivetrainConstants.FORWARD_KP,
+            DrivetrainConstants.FORWARD_KI,
+            DrivetrainConstants.FORWARD_KD);
+
+    private final PidRBL strafeController = new PidRBL(
+            DrivetrainConstants.STRAFE_KP,
+            DrivetrainConstants.STRAFE_KI,
+            DrivetrainConstants.STRAFE_KD);
+
     private final PidRBL headingController = new PidRBL(
             DrivetrainConstants.HEADING_KP,
             DrivetrainConstants.HEADING_KI,
@@ -106,7 +112,11 @@ public final class DrivetrainSubsystem extends SubsystemBase
         localizer.Init(InitPos);
 
         // The distance PID output is a speed magnitude in m/s.
-        distanceController.setOutputLimits(
+        forwardController.setOutputLimits(
+                -DrivetrainConstants.MAX_LINEAR_SPEED_MPS,
+                DrivetrainConstants.MAX_LINEAR_SPEED_MPS);
+
+        strafeController.setOutputLimits(
                 -DrivetrainConstants.MAX_LINEAR_SPEED_MPS,
                 DrivetrainConstants.MAX_LINEAR_SPEED_MPS);
 
@@ -150,7 +160,7 @@ public final class DrivetrainSubsystem extends SubsystemBase
         this.targetPose = target;
     }
 
-    public boolean hasReachedTarget()
+    public boolean isAtTarget()
     {
         return UtilsRBL.isInRange(inputs.currentPose.xMeters, targetPose.xMeters, DrivetrainConstants.DISTANCE_TOLERANCE)
                 && UtilsRBL.isInRange(inputs.currentPose.yMeters, targetPose.yMeters, DrivetrainConstants.DISTANCE_TOLERANCE)
@@ -208,9 +218,13 @@ public final class DrivetrainSubsystem extends SubsystemBase
 
     public void UpdatePIDCoefs() //useful for tunning
     {
-        distanceController.setGains(DrivetrainConstants.DISTANCE_KP,
-                DrivetrainConstants.DISTANCE_KI,
-                DrivetrainConstants.DISTANCE_KD);
+        forwardController.setGains(DrivetrainConstants.FORWARD_KP,
+                DrivetrainConstants.FORWARD_KD,
+                DrivetrainConstants.FORWARD_KI);
+
+        strafeController.setGains(DrivetrainConstants.STRAFE_KP,
+                DrivetrainConstants.STRAFE_KD,
+                DrivetrainConstants.STRAFE_KI);
 
         headingController.setGains(DrivetrainConstants.HEADING_KP,
                 DrivetrainConstants.HEADING_KI,
@@ -304,9 +318,11 @@ public final class DrivetrainSubsystem extends SubsystemBase
             case GO_TO_POSE:
             {
                 // Reset the controllers so there's no derivative kick / stale integral.
-                double distance = Math.hypot(targetPose.xMeters - inputs.currentPose.xMeters,
-                        targetPose.yMeters - inputs.currentPose.yMeters);
-                distanceController.reset(distance);
+                double Xdistance = targetPose.xMeters - inputs.currentPose.xMeters;
+                double Ydistance = targetPose.yMeters - inputs.currentPose.yMeters;
+
+                forwardController.reset(Xdistance*Math.cos(inputs.currentPose.headingRadians)+ Ydistance*Math.sin(inputs.currentPose.headingRadians));
+                strafeController.reset(-Xdistance*Math.sin(inputs.currentPose.headingRadians)+Ydistance*Math.cos(inputs.currentPose.headingRadians));
                 headingController.reset(inputs.currentPose.headingRadians);
                 break;
             }
@@ -370,31 +386,20 @@ public final class DrivetrainSubsystem extends SubsystemBase
     {
         double errorX = targetPose.xMeters - inputs.currentPose.xMeters;
         double errorY = targetPose.yMeters - inputs.currentPose.yMeters;
-        double linearDistance = Math.hypot(errorX, errorY);
 
-        // Static-friction compensation when not basically on top of the point.
-        double frictionConstant = 0.0;
-        if (linearDistance >= DrivetrainConstants.STATIC_FRICTION_DISTANCE_M) {
-            frictionConstant = DrivetrainConstants.DRIVE_TO_POINT_STATIC_FRICTION_CONSTANT * DrivetrainConstants.MAX_LINEAR_SPEED_MPS;
-        }
+        double cos = Math.cos(inputs.currentPose.headingRadians);
+        double sin = Math.sin(inputs.currentPose.headingRadians);
 
-        // PID drives the distance to 0; magnitude only, the direction is geometric.
-        double pidMagnitude = Math.abs(distanceController.calculateWithRealTime(0.0, linearDistance, now));
-        double velocityOutput = Math.min(pidMagnitude + frictionConstant, DrivetrainConstants.MAX_LINEAR_SPEED_MPS);
+        double forwardError = errorX*cos+ errorY*sin;
+        double strafeError = -errorX*sin+errorY*cos;
 
-        // Direction to the target, in the FIELD frame.
-        double directionOfTravel = Math.atan2(errorY, errorX);
-        double vxField = velocityOutput * Math.cos(directionOfTravel);
-        double vyField = velocityOutput * Math.sin(directionOfTravel);
+        double vxRobot = forwardController.calculateWithRealTime(0.0, -forwardError, now);
+        double vyRobot = strafeController.calculateWithRealTime(0.0, -strafeError, now);
 
         // Heading handled by its own continuous PID.
         double omega = headingController.calculateWithRealTime(targetPose.headingRadians, UtilsRBL.wrapNegPiToPi(inputs.currentPose.headingRadians), now);
 
-        logger.log("Drivetrain/DriveToPoint/linearDistance", linearDistance);
-        logger.log("Drivetrain/DriveToPoint/velocityOutput", velocityOutput);
-        logger.log("Drivetrain/DriveToPoint/directionOfTravelRad", directionOfTravel);
-
-        return fieldToRobot(vxField, vyField, omega, inputs.currentPose.headingRadians);
+        return new ChassisSpeeds(vxRobot, vyRobot, omega);
     }
 
     /**

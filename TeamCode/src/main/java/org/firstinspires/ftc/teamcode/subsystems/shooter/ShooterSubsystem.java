@@ -101,8 +101,8 @@ public class ShooterSubsystem extends SubsystemBase {
         this.flywheelIO = flywheelIO;
         this.shooterParametersCalculator = shooterParametersCalculator;
 
-        flywheelPID.setOutputLimits(-1.0, 1.0);
-        flywheelFeedForward.setOutputLimits(-1.0, 1.0);
+        // flywheelPID.setOutputLimits(-1.0, 1.0);
+        // flywheelFeedForward.setOutputLimits(-1.0, 1.0);
 
         hoodPID.setOutputLimits(-1.0, 1.0);
 

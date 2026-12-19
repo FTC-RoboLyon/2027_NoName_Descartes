@@ -19,6 +19,7 @@ import org.firstinspires.ftc.LyonLib.utils.UtilsRBL;
 import org.firstinspires.ftc.LyonLib.drive.MecanumDriveIO;
 import org.firstinspires.ftc.teamcode.subsystems.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.CRServoWheelIO;
+import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DcMotorWheelIO;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain.DrivetrainConstants;
 
@@ -53,7 +54,7 @@ public class interpolator extends OpMode{
     private FeedForwardModel flywheelFeedForward = new FeedForwardModel(FlywheelConstants.FLYWHEEL_MOTOR_KS, FlywheelConstants.FLYWHEEL_MOTOR_KV, 0.0);
 
     public static DrivetrainSubsystem drivetrain;
-    ShooterParametersCalculator parametersCalculator;
+//     ShooterParametersCalculator parametersCalculator;
     FlywheelIO flywheel;
     HoodIO hood;
     
@@ -73,11 +74,11 @@ public class interpolator extends OpMode{
 
         flywheel = new FlywheelIO(hardwareMap);
         hood = new HoodIO (hardwareMap);
-        parametersCalculator = new ShooterParametersCalculator(() -> drivetrain.getCurrentPose(), telem);
-        parametersCalculator.setTargetPos(new Pose3d(Constants.BLUE_FRAME_CENTRE_POS.exp(0.0,-Math.cos(Math.toRadians(30.0)),0.0),
-                                                    Constants.FRAME_HEIGHT+Math.sin(Math.toRadians(30.0)*Constants.CELL_HEIGHT),
-                                                    0.0,
-                                                    0.0));
+        //parametersCalculator = new ShooterParametersCalculator(() -> drivetrain.getCurrentPose(), telem);
+        //parametersCalculator.setTargetPos(new Pose3d(Constants.BLUE_FRAME_CENTRE_POS.exp(0.0,-Math.cos(Math.toRadians(30.0)),0.0),
+                                                //     Constants.FRAME_HEIGHT+Math.sin(Math.toRadians(30.0)*Constants.CELL_HEIGHT),
+                                                //     0.0,
+                                                //     0.0));
 
         voltageCompensator = new VoltageCompensator(hardwareMap);
     }
@@ -147,10 +148,10 @@ public class interpolator extends OpMode{
                                                             DrivetrainConstants.WHEEL_BASE_METERS);
 
         return new MecanumDriveIO(
-                new CRServoWheelIO(hmap, DrivetrainConstants.FRONT_LEFT_NAME, DrivetrainConstants.FRONT_LEFT_REVERSED),
-                new CRServoWheelIO(hmap, DrivetrainConstants.FRONT_RIGHT_NAME, DrivetrainConstants.FRONT_RIGHT_REVERSED),
-                new CRServoWheelIO(hmap, DrivetrainConstants.REAR_LEFT_NAME, DrivetrainConstants.REAR_LEFT_REVERSED),
-                new CRServoWheelIO(hmap, DrivetrainConstants.REAR_RIGHT_NAME, DrivetrainConstants.REAR_RIGHT_REVERSED),
+                new DcMotorWheelIO(hmap, DrivetrainConstants.FRONT_LEFT_NAME, DrivetrainConstants.FRONT_LEFT_REVERSED),
+                new DcMotorWheelIO(hmap, DrivetrainConstants.FRONT_RIGHT_NAME, DrivetrainConstants.FRONT_RIGHT_REVERSED),
+                new DcMotorWheelIO(hmap, DrivetrainConstants.REAR_LEFT_NAME, DrivetrainConstants.REAR_LEFT_REVERSED),
+                new DcMotorWheelIO(hmap, DrivetrainConstants.REAR_RIGHT_NAME, DrivetrainConstants.REAR_RIGHT_REVERSED),
                 kinematics, DrivetrainConstants.MAX_WHEEL_SPEED_MPS);
     }
 

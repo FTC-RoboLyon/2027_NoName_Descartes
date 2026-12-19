@@ -21,6 +21,7 @@ public final class DrivetrainConstants
     public static final double DRIVE_GEAR_REDUCTION = 19.2; // motor rotations per wheel rotation
     public static final double TRACK_WIDTH_METERS = 262.24210036937552e-3; // left-right distance between wheel centers
     public static final double WHEEL_BASE_METERS = 225.26884566674028e-3; // front-back distance between wheel centers
+    public static final double ROBOT_LENTGH = 448.534331693e-3; //in m
 
     public static final double TICKS_PER_WHEEL_REV = 537.7; // e.g. goBILDA 19.2:1 yellow jacket
 
@@ -56,17 +57,17 @@ public final class DrivetrainConstants
 
 
     // ---- PID Control ----
-    public static double FORWARD_KP = 2.1;
+    public static double FORWARD_KP = 2.5;
     public static double FORWARD_KI = 0.0;
-    public static double FORWARD_KD = 1.4;
+    public static double FORWARD_KD = 1.2;
 
-    public static double STRAFE_KP = 1.15;
+    public static double STRAFE_KP = 2.5;
     public static double STRAFE_KI = 0.0;
-    public static double STRAFE_KD = 0.0;
+    public static double STRAFE_KD = 1.2;
 
-    public static double HEADING_KP = 8.0;
+    public static double HEADING_KP =10.0;
     public static double HEADING_KI = 0.0;
-    public static double HEADING_KD = 0.7;
+    public static double HEADING_KD = 0.37;
 
     public static double LINEAR_KS = 0.14;
     public static double ANGULAR_KS = 0.41;
@@ -127,8 +128,8 @@ public final class DrivetrainConstants
     public static double MAX_ANGULAR_ACCELERATION = MAX_ANGULAR_SPEED_RAD_PER_SEC*0.75; //rad/s
     public static double VELOCITY_FRICTION = 0.064; //m/s      Adam value, TUNEME
     public static double OMEGA_FRICTION = 0.17; //rad/s      Adam value, TUNEME
-    public static double DISTANCE_TOLERANCE = 1.0e-2; //m TUNEME
-    public static double HEADING_TOLERANCE = Math.toRadians(1.0); //rad
+    public static double DISTANCE_TOLERANCE = 8.0e-2; //m TUNEME
+    public static double HEADING_TOLERANCE = Math.toRadians(3.0); //rad
     public static double SETTLE_TIME = 0.3; //s
 }
 

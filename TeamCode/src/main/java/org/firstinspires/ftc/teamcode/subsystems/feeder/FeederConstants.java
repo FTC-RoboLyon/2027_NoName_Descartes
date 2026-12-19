@@ -10,7 +10,7 @@ public class FeederConstants {
 
     // --- Motor ---
     public final static String MOTOR_NAME = "feederMotor";
-    public final static boolean MOTOR_REVERSED = false;
+    public final static boolean MOTOR_REVERSED = true;
     public final static ZeroPowerBehavior MOTOR_ZERO_POWER_BEHAVIOR = ZeroPowerBehavior.FLOAT;
     public final static double NOMINAL_VOLTAGE = 12.0;
 
